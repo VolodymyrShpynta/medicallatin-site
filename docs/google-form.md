@@ -89,9 +89,13 @@ below.
 - **Edit after submit, "Submit another response" link, response summary:** all off.
 - **Responses:** link to a Google Sheet, and turn on email notifications for new
   responses.
-- **Confirmation message:**
-  - UA: «Дякую! Я напишу вам в Instagram або Telegram.»
-  - EN: "Thank you! I'll message you on Instagram or Telegram."
+- **Confirmation message,** with a link back to the site. Google Forms can't redirect
+  after submitting, but it makes a full `https://` address in this message clickable.
+  Each message has a blank line before its last line:
+  - UA: «Дякую! Я напишу вам в Instagram або Telegram.» Last line: «Повернутися на
+    сайт: https://medicallatin.com/»
+  - EN: "Thank you! I'll message you on Instagram or Telegram." Last line: "Back to the
+    site: https://medicallatin.com/en/"
 - **Closed-form message** (shown if the form is paused, see "If spam arrives"):
   - UA: «Анкета тимчасово закрита. Напишіть мені в Direct, будь ласка:
     https://ig.me/m/lingualatina_halyna»

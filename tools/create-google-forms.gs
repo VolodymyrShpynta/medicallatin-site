@@ -24,7 +24,7 @@ const FORMS = [
     sheet: 'Анкети UA',
     title: 'Запис на навчання: медична латина',
     description: 'Кілька питань, щоб я підібрала формат і програму саме для вас. Займе 2 хвилини.',
-    confirmation: 'Дякую! Я напишу вам в Instagram або Telegram.',
+    confirmation: 'Дякую! Я напишу вам в Instagram або Telegram.\n\nПовернутися на сайт: https://medicallatin.com/',
     closed: 'Анкета тимчасово закрита. Напишіть мені в Direct, будь ласка: https://ig.me/m/lingualatina_halyna',
     questions: [
       { type: 'text', title: 'Як до вас звертатися?', required: true, max: 60, error: 'Не більше 60 символів' },
@@ -58,7 +58,7 @@ const FORMS = [
     sheet: 'Forms EN',
     title: 'Medical Latin lessons: sign-up',
     description: 'A few questions so I can suggest the right format and programme for you. It takes 2 minutes.',
-    confirmation: 'Thank you! I’ll message you on Instagram or Telegram.',
+    confirmation: 'Thank you! I’ll message you on Instagram or Telegram.\n\nBack to the site: https://medicallatin.com/en/',
     closed: 'The form is closed for now. Please message me in Direct: https://ig.me/m/lingualatina_halyna',
     questions: [
       { type: 'text', title: 'What should I call you?', required: true, max: 60, error: '60 characters at most' },
