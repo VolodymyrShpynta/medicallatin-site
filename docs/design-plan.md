@@ -734,7 +734,8 @@ share one soft fill: the course accent mixed into its tint (45 % light, 30 % dar
 secondary text keeps AA). The pressed button adds a course-ink border. Lessons of
 several levels join into one rounded panel. On wide screens the ladder and the main
 price table hang 0.75 rem into the card's margin, so the fill has room around the text
-and nothing moves when a level is chosen.
+and nothing moves when a level is chosen. On phones the "Показати рівень" label sits on
+its own line and the three levels share one even row.
 
 **Calculator data.** The calculator's prices live in the `<script type="application/json"
 class="calc__data">` block at the end of `courses/index.html` and `en/courses/index.html`.

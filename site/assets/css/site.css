@@ -2290,6 +2290,18 @@ strong { font-weight: 600; }
   font-size: 0.9375rem;
 }
 .levels__sum:empty { display: none; }
+/* Phones: the label on its own line, then the three levels in one even row */
+@media (max-width: 39.99em) {
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .levels__label {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .levels button { padding-inline: 0.5rem; }
+}
 .ladder__block.is-in {
   background: var(--pick);
   border-radius: var(--radius);
