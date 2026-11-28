@@ -5,11 +5,24 @@ form per language: each site links to its own form, and the questions stay short
 
 ## The live forms (created 29 Nov 2026)
 
-| | Link on the site | Title |
+| | Short link | Title |
 |---|---|---|
 | UA | <https://forms.gle/nL2JLSmKrwMjaPT86> | «Запис на навчання: медична латина» |
 | EN | <https://forms.gle/P2dxk6WHrSncGZrB7> | "Medical Latin lessons: sign-up" |
 
+The site's buttons use the full addresses with the language of Google's own labels set
+("Your answer", "Submit", "Other"):
+- UA: `https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk`;
+- EN: `https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en`.
+
+Without `hl`, Google picks the labels' language partly from where the visitor is: from
+Czechia both forms showed Czech labels.
+
+- **Theme** (set in each form's **Customise theme** panel): colour `#8C6D46`, the
+  site's bronze, on the light background Google derives from it (`#F4F0ED`, close to
+  the site's parchment). The title is in EB Garamond, the nearest Google Forms offers
+  to the site's Cormorant Garamond. Questions and text stay in Roboto, because Inter
+  isn't offered.
 - **Owner:** Halyna's Google account. To edit a form, open it from
   [Google Forms](https://docs.google.com/forms) in that account. The edit links aren't
   kept here.
@@ -22,9 +35,9 @@ form per language: each site links to its own form, and the questions stay short
   - both forms open without signing in;
   - all 11 questions show, 8 of them required;
   - the username and length rules reject bad answers with their messages.
-- **On the site:** the 22 form buttons (11 per language) link straight to these
-  forms. A changed form keeps its link, so the site only needs editing if a form is
-  replaced by a new one.
+- **On the site:** the 22 form buttons (11 per language) link to these forms. A
+  changed form keeps its address, so the site only needs editing if a form is replaced
+  by a new one.
 
 ## Create them with the script (about 5 minutes)
 
@@ -55,11 +68,15 @@ unpublished and take no answers.
 5. By hand, in each form:
    - **Responses → ⋮ → Get email notifications for new responses**: no script can set
      this;
-   - optionally, **Customise theme** to the site's bronze `#8C6D46`.
+   - **Customise theme**: paste `#8C6D46` into the custom colour's hex box in one go
+     (typed key by key, Google can save a half-typed short code such as `#8C6`), keep
+     the light background, and set the title font to EB Garamond. Reload to check it
+     was saved.
 6. Open each `forms.gle` link in a **private window** and check that it opens without
    signing in.
-7. Put the two `forms.gle` links on the site's form buttons, replacing the old ones
-   (`grep -rn "forms.gle" site`), and update the table above.
+7. Put the forms' full addresses, with `?hl=uk` / `?hl=en`, on the site's form buttons
+   in place of the old ones (`grep -rn "docs.google.com/forms" site`), and update the
+   table above.
 
 Making a form by hand instead works too: follow the settings, questions and limits
 below.

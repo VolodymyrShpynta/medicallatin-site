@@ -498,7 +498,7 @@ attribute; `grep -rn "data-placeholder" site` lists them all.
 |---|---|---|
 | 1 | ~~`EMAIL`: her email address~~ Filled: `info@medicallatin.com`, forwarded by Cloudflare Email Routing ([deployment.md §9](deployment.md#9-set-up-infomedicallatincom)) | Sign-up section, home pages (both languages) |
 | 2 | `GOOGLE_SCHOLAR_URL` | About (both languages) |
-| 3 | ~~`GOOGLE_FORM_UA_URL`, `GOOGLE_FORM_EN_URL`~~ Filled: Halyna's Google Forms, `forms.gle/nL2JLSmKrwMjaPT86` (UA) and `forms.gle/P2dxk6WHrSncGZrB7` (EN) ([google-form.md](google-form.md)) | Header, mobile booking bar, sign-up and course call-to-action buttons |
+| 3 | ~~`GOOGLE_FORM_UA_URL`, `GOOGLE_FORM_EN_URL`~~ Filled: Halyna's Google Forms (UA `forms.gle/nL2JLSmKrwMjaPT86`, EN `forms.gle/P2dxk6WHrSncGZrB7`), linked by their full addresses with `?hl=uk` / `?hl=en` ([google-form.md](google-form.md)) | Header, mobile booking bar, sign-up and course call-to-action buttons |
 | 4 | ~~`LEVEL_TEST_PRICE`~~ Removed: the level test is now part of the trial lesson (600 грн) | |
 | 5 | ~~`LEVEL_TEST_FORMAT`~~ Removed: the trial lesson with a level test is 50–55 min | |
 | 6 | ~~`EXPRESS_NEXT_DATES`~~ Filled: 8.02, 22.02 and 9.03.2027 | |

@@ -69,9 +69,9 @@ in all six pages. When you change one, change it everywhere.
 - **Contacts** (Instagram, Telegram, WhatsApp, `info@medicallatin.com`) are in the
   "Як записатися" / "How to sign up" section of both home pages. The Direct link
   also appears in every page's header and booking bar.
-- **Booking forms:** the «Анкета» / "Form" buttons link to Halyna's Google Forms,
-  `forms.gle/nL2JLSmKrwMjaPT86` (UA) and `forms.gle/P2dxk6WHrSncGZrB7` (EN), on all
-  three pages of each language ([docs/google-form.md](docs/google-form.md)).
+- **Booking forms:** the «Анкета» / "Form" buttons on all three pages of each
+  language link to Halyna's Google Forms, with `?hl=uk` / `?hl=en` so Google's own
+  labels match the form ([docs/google-form.md](docs/google-form.md)).
 
 ### Placeholders
 
