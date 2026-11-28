@@ -8,8 +8,8 @@ Website of **LinguaLatina**: medical Latin lessons with Halyna Shpynta, in Ukrai
   self-hosted. The visitor's light/dark choice stays in their browser's local
   storage.
 - Design decisions: [docs/design-plan.md](docs/design-plan.md). Font and image
-  sources: [docs/credits.md](docs/credits.md). Booking-form questions:
-  [docs/google-form.md](docs/google-form.md).
+  sources: [docs/credits.md](docs/credits.md). Booking forms (questions, limits and
+  the script that creates them): [docs/google-form.md](docs/google-form.md).
 
 ## Preview locally
 
@@ -28,6 +28,7 @@ To check the site exactly as Cloudflare will serve it, with `site/_headers` and 
 | Path | What it is |
 |---|---|
 | [`site/`](site/) | Everything that is published. |
+| [`tools/create-google-forms.gs`](tools/create-google-forms.gs) | Google Apps Script that creates the two booking forms and their answers sheet in Halyna's Google account ([docs/google-form.md](docs/google-form.md)). Not published. |
 | `site/index.html`, `courses/`, `about/` | Ukrainian pages, with prices. |
 | `site/en/…` | English pages, same structure, prices in US dollars. |
 | `site/assets/css/site.css` | All styles; colour tokens for the light theme, the dark theme and each course (tint, accent, ink, icon) are at the top. The look follows Halyna's express-course landing ([design plan §16](docs/design-plan.md#16-redesign-in-the-landings-style-28-nov-2026)); motion and interactivity are at the end ([§17](docs/design-plan.md#17-course-colours-and-interactivity-28-nov-2026)). |

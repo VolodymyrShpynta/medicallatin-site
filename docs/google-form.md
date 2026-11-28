@@ -1,22 +1,124 @@
-# Booking form: draft questions
+# Booking forms
 
-Halyna creates these forms in **her own Google account**, so the answers go to her.
-Paste the share links (`https://forms.gle/…`) into the site in place of
-`[GOOGLE_FORM_UA_URL]` and `[GOOGLE_FORM_EN_URL]`.
+Halyna's **own Google account** owns the forms, so the answers go to her. There's one
+form per language: each site links to its own form, and the questions stay short.
 
-Recommended: one form per language. Each site links to its own form, and the
-questions stay short.
+## Create them with the script (about 5 minutes)
+
+[`tools/create-google-forms.gs`](../tools/create-google-forms.gs) builds both forms
+exactly as described below:
+- all questions, answer limits and settings;
+- one Google Sheet that collects both forms' answers, in two tabs.
+
+It also **publishes** the forms: since July 2026, forms created by a script start
+unpublished and take no answers.
+
+1. Sign in to **Halyna's** Google account and open <https://script.google.com>, then
+   **New project**.
+2. Replace everything in the editor with the script, then **Save**.
+3. Choose `createForms` in the function list and click **Run**. Google asks for
+   permission to manage forms and spreadsheets in this account: allow it. Google may
+   warn that the app isn't verified. That's expected for your own script: **Advanced →
+   Go to … (unsafe)**.
+4. The **Execution log** prints:
+   - the two `https://forms.gle/…` links for the site;
+   - the forms' edit links;
+   - the answers sheet.
+
+   Run it only once, because every run creates new forms.
+5. By hand, in each form:
+   - **Responses → ⋮ → Get email notifications for new responses**: no script can set
+     this;
+   - optionally, **Customise theme** to the site's bronze `#8C6D46`.
+6. Open each `forms.gle` link in a **private window** and send a test answer. That
+   proves anyone can answer without signing in. Then delete the test rows.
+7. Send the two `forms.gle` links to Volodymyr. They replace `GOOGLE_FORM_UA_URL` and
+   `GOOGLE_FORM_EN_URL` on all 30 buttons.
+
+Making a form by hand instead works too: follow the settings, questions and limits
+below.
 
 ## Form settings
 
 - **Collect email addresses:** off. Students are contacted through the Instagram or
   Telegram username they give, so the form collects less personal data.
 - **Limit to 1 response:** off. It would force students to sign in to Google.
+- **Edit after submit, "Submit another response" link, response summary:** all off.
 - **Responses:** link to a Google Sheet, and turn on email notifications for new
   responses.
 - **Confirmation message:**
   - UA: «Дякую! Я напишу вам в Instagram або Telegram.»
   - EN: "Thank you! I'll message you on Instagram or Telegram."
+- **Closed-form message** (shown if the form is paused, see "If spam arrives"):
+  - UA: «Анкета тимчасово закрита. Напишіть мені в Direct, будь ласка:
+    https://ig.me/m/lingualatina_halyna»
+  - EN: "The form is closed for now. Please message me in Direct:
+    https://ig.me/m/lingualatina_halyna"
+- **Halyna's Google account has 2-Step Verification on.** The answers are students'
+  personal data. Share the responses sheet with nobody else, and never publish its link.
+
+## Answer limits
+
+The form runs on Google's servers, so a flood of submissions lands on Google, not on
+the site. What Halyna can still control is how much each answer may hold. On each
+question below: **⋮ → Response validation**, pick the rule, and paste the error text.
+Every other question is a choice, so it can't hold long text. The only exception is the
+**Other…** option in question 4, which Google doesn't let you limit.
+
+| # | Question | Rule | Error text (UA / EN) |
+|---|---|---|---|
+| 1 | Name | Length → Maximum character count → 60 | «Не більше 60 символів» / "60 characters at most" |
+| 2 | Instagram or Telegram username | Regular expression → Matches → `^\s*@?[A-Za-z0-9._]{1,32}(\s*[,/ ]\s*@?[A-Za-z0-9._]{1,32})?\s*$` | «Нік латиницею, наприклад @your_nick (можна два через кому)» / "Username in Latin letters, e.g. @your_nick (two are fine, separated by a comma)" |
+| 3 | Where do you study | Length → Maximum character count → 150 | «Не більше 150 символів» / "150 characters at most" |
+| 6 | Exam date | Length → Maximum character count → 60 | «Не більше 60 символів» / "60 characters at most" |
+| 10 | When can you study | Length → Maximum character count → 150 | «Не більше 150 символів» / "150 characters at most" |
+
+The username rule accepts one or two usernames (Latin letters, digits, `.` and `_`,
+with or without `@`). It rejects web links, phone numbers and long text, which is what
+spam bots usually send.
+
+## If spam arrives
+
+Google Forms has no CAPTCHA setting, so Halyna has these switches instead, mildest
+first:
+
+1. **Delete the spam:** in the **Responses** tab, or as rows in the linked sheet.
+2. **Pause the form:** **Responses → Accepting responses** off. The closed-form
+   message above sends students to Direct, and the site's Direct button keeps working.
+3. **Mute the notifications** while it lasts: **Responses → ⋮ → Get email
+   notifications for new responses** off, so her inbox isn't flooded.
+4. **Require a Google sign-in**, as a last resort: **Settings → Responses → Limit to
+   1 response** on. Bots are stopped, but every student then has to sign in to Google,
+   so turn it off again once the spam stops.
+
+## If the form ever moves onto the site
+
+Decided on 28 Nov 2026: stay with Google Forms. If a form in the site's own design is
+wanted later, the plan is a Cloudflare Pages Function that emails each answer to
+Halyna. Cloudflare Email Sending to a verified address is free. The function would:
+
+- reject submissions over about 8 KB, answers over their length limits and unknown
+  options;
+- limit each IP address (Cloudflare's free rate-limiting rule, plus a limit in the
+  function) and cap the number of emails per day;
+- use a hidden trap field, a minimum time to fill in the form and an Origin check
+  against bots. Cloudflare Turnstile is approved as an extra bot check: it needs
+  `challenges.cloudflare.com` in the security policy;
+- send a plain-text email with a fixed subject, and store neither the answers nor IP
+  addresses.
+
+On the free plan this can't produce a bill. Past 100,000 function calls a day it
+returns errors until midnight UTC, and the static pages keep working.
+
+## The questions
+
+11 questions, 8 of them required. The script creates exactly these. Question 8
+originally mixed courses and formats, and it predated the main course. It's now two
+questions:
+- **8**, the courses, named as on the site;
+- **9**, the format: every course comes as a mini-group or one-to-one.
+
+If Halyna wants 10 questions, drop question 5 (optional).
 
 ## Ukrainian form: «Запис на навчання: медична латина»
 
@@ -32,9 +134,10 @@ Description: «Кілька питань, щоб я підібрала форм�
 | 5 | Що зараз найскладніше? | Checkboxes | No | Вимова і наголос / Іменник, неузгоджене означення / Прикметник, узгоджене означення / Рецептура / Клінічна термінологія / Лексика / Не знаю, з чого почати |
 | 6 | Коли у вас ПК або іспит? | Short answer | No | |
 | 7 | За який час хочете досягти результату? | Multiple choice | Yes | До тижня / 2–4 тижні / 1–2 місяці / Протягом семестру або року |
-| 8 | Який формат вам цікавий? | Checkboxes | Yes | Індивідуальні заняття / Міні-група / Курс у записі (модуль «Іменник») / Експрес-курс (6 днів) / Інтенсив «Впевнена вимова» (3 дні) / Пробне заняття з діагностикою рівня знань / Ще не знаю |
-| 9 | Коли вам зручно займатися? (дні, час, часовий пояс) | Short answer | No | |
-| 10 | Згода | Checkbox | Yes | Погоджуюся, щоб Галина Шпинта використала мої відповіді лише для зв’язку щодо навчання. |
+| 8 | Що вас цікавить? | Checkboxes | Yes | Основний курс «Медична латина» за 2 місяці / Експрес-курс: 6 днів перед ПК / Інтенсив «Впевнена вимова»: 3 дні / Пробне заняття з діагностикою рівня знань / Індивідуальні заняття (разові або абонемент) / Підготовка до вступу (для школярів) / Ще не знаю |
+| 9 | Який формат вам зручніший? | Checkboxes | Yes | Міні-група / Індивідуально / У записі (лише модуль «Іменник») / Ще не знаю |
+| 10 | Коли вам зручно займатися? (дні, час, часовий пояс) | Short answer | No | |
+| 11 | Згода | Checkbox | Yes | Погоджуюся, щоб Галина Шпинта використала мої відповіді лише для зв’язку щодо навчання. |
 
 ## English form: "Medical Latin lessons: sign-up"
 
@@ -50,6 +153,7 @@ It takes 2 minutes."
 | 5 | What is hardest for you right now? | Checkboxes | No | Pronunciation and stress / Nouns and non-agreed attributes / Adjectives and agreed attributes / Prescriptions / Clinical terminology / Vocabulary / I don't know where to start |
 | 6 | When is your module test or exam? | Short answer | No | |
 | 7 | How soon do you want results? | Multiple choice | Yes | Within a week / 2–4 weeks / 1–2 months / Over a semester or year |
-| 8 | Which format interests you? | Checkboxes | Yes | Individual lessons / Mini-group / Recorded course (noun module) / Express course (6 days) / Pronunciation intensive (3 days) / Trial lesson with a level test / Not sure yet |
-| 9 | When can you study? (days, time, time zone) | Short answer | No | |
-| 10 | Consent | Checkbox | Yes | I agree that Halyna Shpynta may use my answers only to contact me about lessons. |
+| 8 | What are you interested in? | Checkboxes | Yes | Main course “Medical Latin” in 2 months / Express course: 6 days before your final module test / “Confident Pronunciation” intensive: 3 days / Trial lesson with a level test / One-to-one lessons (single or a package) / University entrance preparation (for schoolchildren) / Not sure yet |
+| 9 | Which format suits you? | Checkboxes | Yes | Mini-group / One-to-one / Recorded (noun module only) / Not sure yet |
+| 10 | When can you study? (days, time, time zone) | Short answer | No | |
+| 11 | Consent | Checkbox | Yes | I agree that Halyna Shpynta may use my answers only to contact me about lessons. |

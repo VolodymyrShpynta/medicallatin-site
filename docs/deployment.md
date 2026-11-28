@@ -68,8 +68,9 @@ that account too.
 
   What each placeholder needs is listed in the [README](../README.md#placeholders).
   Anything left over shows on the live site with a dashed red outline.
-- [ ] **Google Forms created** in Halyna's Google account, one per language, from
-  [google-form.md](google-form.md), and their links pasted in.
+- [ ] **Google Forms created** in Halyna's Google account, one per language, with
+  [`tools/create-google-forms.gs`](../tools/create-google-forms.gs)
+  ([google-form.md](google-form.md)), and their links pasted in.
 - [ ] **Halyna has checked** the stress marks and part meanings of the six hero
   terms (*endocarditis*, *tachycardia*, *bradykinesia*, *chlorodontia*,
   *xanthodermia*, *hysterectomia*) on both home pages.
