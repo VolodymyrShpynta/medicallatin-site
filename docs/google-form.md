@@ -3,7 +3,33 @@
 Halyna's **own Google account** owns the forms, so the answers go to her. There's one
 form per language: each site links to its own form, and the questions stay short.
 
+## The live forms (created 29 Nov 2026)
+
+| | Link on the site | Title |
+|---|---|---|
+| UA | <https://forms.gle/nL2JLSmKrwMjaPT86> | «Запис на навчання: медична латина» |
+| EN | <https://forms.gle/P2dxk6WHrSncGZrB7> | "Medical Latin lessons: sign-up" |
+
+- **Owner:** Halyna's Google account. To edit a form, open it from
+  [Google Forms](https://docs.google.com/forms) in that account. The edit links aren't
+  kept here.
+- **Answers:** the Google Sheet «LinguaLatina: анкети з сайту», with tabs
+  «Анкети UA» and «Forms EN». It isn't shared with anyone. Email notifications for new
+  answers are on for both forms.
+- **The script** that built them is saved in her Apps Script as «LinguaLatina:
+  створення анкет для сайту». Don't run it again: every run creates new forms.
+- **Checked from a signed-out browser:**
+  - both forms open without signing in;
+  - all 11 questions show, 8 of them required;
+  - the username and length rules reject bad answers with their messages.
+- **On the site:** the 22 form buttons (11 per language) link straight to these
+  forms. A changed form keeps its link, so the site only needs editing if a form is
+  replaced by a new one.
+
 ## Create them with the script (about 5 minutes)
+
+Already done (above). These steps are kept in case the forms ever need re-creating,
+for example in another account.
 
 [`tools/create-google-forms.gs`](../tools/create-google-forms.gs) builds both forms
 exactly as described below:
@@ -30,10 +56,10 @@ unpublished and take no answers.
    - **Responses → ⋮ → Get email notifications for new responses**: no script can set
      this;
    - optionally, **Customise theme** to the site's bronze `#8C6D46`.
-6. Open each `forms.gle` link in a **private window** and send a test answer. That
-   proves anyone can answer without signing in. Then delete the test rows.
-7. Send the two `forms.gle` links to Volodymyr. They replace `GOOGLE_FORM_UA_URL` and
-   `GOOGLE_FORM_EN_URL` on all 30 buttons.
+6. Open each `forms.gle` link in a **private window** and check that it opens without
+   signing in.
+7. Put the two `forms.gle` links on the site's form buttons, replacing the old ones
+   (`grep -rn "forms.gle" site`), and update the table above.
 
 Making a form by hand instead works too: follow the settings, questions and limits
 below.

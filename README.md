@@ -69,6 +69,9 @@ in all six pages. When you change one, change it everywhere.
 - **Contacts** (Instagram, Telegram, WhatsApp, `info@medicallatin.com`) are in the
   "Як записатися" / "How to sign up" section of both home pages. The Direct link
   also appears in every page's header and booking bar.
+- **Booking forms:** the «Анкета» / "Form" buttons link to Halyna's Google Forms,
+  `forms.gle/nL2JLSmKrwMjaPT86` (UA) and `forms.gle/P2dxk6WHrSncGZrB7` (EN), on all
+  three pages of each language ([docs/google-form.md](docs/google-form.md)).
 
 ### Placeholders
 
@@ -84,7 +87,6 @@ When you fill one in, remove the `data-placeholder` attribute. For links, replac
 
 | Name | What's needed |
 |---|---|
-| `GOOGLE_FORM_UA_URL`, `GOOGLE_FORM_EN_URL` | Share links of the two Google Forms ([docs/google-form.md](docs/google-form.md)). |
 | `GOOGLE_SCHOLAR_URL` | Her Google Scholar profile. |
 
 ## Publishing (Cloudflare Pages)
