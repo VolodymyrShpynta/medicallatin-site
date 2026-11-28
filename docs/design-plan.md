@@ -722,6 +722,7 @@ there, and with "reduce motion" nothing moves.
 | Phone menu drawer behind ☰ (Esc closes) | `ui.js` | The links stay as a row |
 | Hero figures count up (17 років, 80 %) | `ui.js`; screen readers get the final text | Final values |
 | Reviews swipe sideways on phones, with dots | CSS scroll snap + `ui.js` dots | A swipeable row without dots |
+| Review screenshots open in a viewer: previous / next (buttons, ← →, swipe), zoom (− % +, + and − keys, pinch, Ctrl+wheel, double-click), pan by scroll or drag | `ui.js`, a modal `<dialog>`, dark in both themes | The link opens the image |
 | Express programme as tabs (Lessons 1–2 / 3–4 / 5–6) | `courses.js`, ARIA tabs with arrow keys | Three stacked blocks |
 | Main course: Basis / Medium / Maxi switch lights up the level's lessons and price row, with a price summary | `courses.js` | Levels shown as before |
 | Page index highlights the course being read | `courses.js` | Plain index |
@@ -736,6 +737,11 @@ several levels join into one rounded panel. On wide screens the ladder and the m
 price table hang 0.75 rem into the card's margin, so the fill has room around the text
 and nothing moves when a level is chosen. On phones the "Показати рівень" label sits on
 its own line and the three levels share one even row.
+
+**Screenshot viewer.** The review screenshots are small (335–652 px wide), so the viewer
+fits each one to the screen but enlarges it at most 1.5 times, and zooms up to 400 % of
+its real size. A screenshot linked twice (a case and its review) appears once, captioned
+with both names.
 
 **Calculator data.** The calculator's prices live in the `<script type="application/json"
 class="calc__data">` block at the end of `courses/index.html` and `en/courses/index.html`.

@@ -32,7 +32,7 @@ To check the site exactly as Cloudflare will serve it, with `site/_headers` and 
 | `site/en/…` | English pages, same structure, prices in US dollars. |
 | `site/assets/css/site.css` | All styles; colour tokens for the light theme, the dark theme and each course (tint, accent, ink, icon) are at the top. The look follows Halyna's express-course landing ([design plan §16](docs/design-plan.md#16-redesign-in-the-landings-style-28-nov-2026)); motion and interactivity are at the end ([§17](docs/design-plan.md#17-course-colours-and-interactivity-28-nov-2026)). |
 | `site/assets/js/term.js` | The hero's «Розібрати інший термін» switcher. |
-| `site/assets/js/ui.js` | Every page: the phone menu drawer, the hero figures counting up and the dots under the swipeable reviews. |
+| `site/assets/js/ui.js` | Every page: the phone menu drawer, the hero figures counting up, the dots under the swipeable reviews and the viewer for the review screenshots (previous / next, zoom). |
 | `site/assets/js/courses.js` | Courses pages: the express programme as tabs, the Basis / Medium / Maxi switch, the page index following the course being read, and the price calculator. |
 | `site/assets/js/express.js` | On the courses pages: the express course's 3-question quiz and the ready-message helper for Direct. Without JavaScript the quiz answers stay readable and the helper is hidden. |
 | `site/assets/js/theme.js` | The light/dark switch in the header. The site opens light for everyone; dark only when chosen. Loaded in `<head>` without `defer`, so a saved choice applies before the page paints. |
