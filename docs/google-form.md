@@ -10,13 +10,26 @@ form per language: each site links to its own form, and the questions stay short
 | UA | <https://forms.gle/nL2JLSmKrwMjaPT86> | «Запис на навчання: медична латина» |
 | EN | <https://forms.gle/P2dxk6WHrSncGZrB7> | "Medical Latin lessons: sign-up" |
 
-The site's buttons use the full addresses with the language of Google's own labels set
-("Your answer", "Submit", "Other"):
+The site's buttons use the full addresses with a language hint (`hl`) for Google's own
+labels ("Your answer", "Submit", "Clear form", "This is a required question"):
 - UA: `https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk`;
 - EN: `https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en`.
 
-Without `hl`, Google picks the labels' language partly from where the visitor is: from
-Czechia both forms showed Czech labels.
+**Google's labels follow the visitor's language, not the form's.** Google Forms has no
+language setting, and the visitor's browser language overrides the hint. Tested on 29
+Nov 2026 on the English form with `?hl=en`, signed out:
+
+| Visitor's browser language | Google's labels |
+|---|---|
+| English | English |
+| Ukrainian | Ukrainian ("Надіслати") |
+| Czech, German, Hindi | Czech, German, Hindi |
+
+The hint still matters in one case: without it, an English browser in Czechia got
+Czech labels. So a student with an English browser always sees the English form fully
+in English. Anyone else sees our questions in English and Google's buttons in their
+own language, as on every Google Form. Only a form on the site itself could fix every
+label (see "If the form ever moves onto the site").
 
 - **Theme** (set in each form's **Customise theme** panel): colour `#8C6D46`, the
   site's bronze, on the light background Google derives from it (`#F4F0ED`, close to
@@ -35,6 +48,8 @@ Czechia both forms showed Czech labels.
   - both forms open without signing in;
   - all 11 questions show, 8 of them required;
   - the username and length rules reject bad answers with their messages.
+- **Tested end to end (29 Nov 2026):** a test answer through each form showed the
+  thank-you page with its link back to the site, and the notification email arrived.
 - **On the site:** the 22 form buttons (11 per language) link to these forms. A
   changed form keeps its address, so the site only needs editing if a form is replaced
   by a new one.

@@ -70,8 +70,9 @@ in all six pages. When you change one, change it everywhere.
   "Як записатися" / "How to sign up" section of both home pages. The Direct link
   also appears in every page's header and booking bar.
 - **Booking forms:** the «Анкета» / "Form" buttons on all three pages of each
-  language link to Halyna's Google Forms, with `?hl=uk` / `?hl=en` so Google's own
-  labels match the form ([docs/google-form.md](docs/google-form.md)).
+  language link to Halyna's Google Forms, with a `?hl=uk` / `?hl=en` language hint.
+  Google's own labels still follow the visitor's browser language
+  ([docs/google-form.md](docs/google-form.md)).
 
 ### Placeholders
 

@@ -78,9 +78,9 @@ that account too.
   still comes with its old extras (pronunciation bonus, 10 exercises, 2 weeks of
   Telegram support)
   ([design plan §14](design-plan.md#14-revision-after-halynas-feedback-23-nov-2026)).
-- [ ] **`info@medicallatin.com` receives mail** ([step 9](#9-set-up-infomedicallatincom)),
-  since both home pages show it.
-- [ ] **Everything is committed**: `git status` shows no changes.
+- [x] **`info@medicallatin.com` receives mail** ([step 9](#9-set-up-infomedicallatincom)),
+  since both home pages show it (tested 23 Nov 2026).
+- [x] **Everything is committed**: `git status` shows no changes.
 - [ ] **Checked locally as Cloudflare will serve it** (optional but recommended):
 
   ```bash
