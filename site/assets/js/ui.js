@@ -123,6 +123,7 @@
     // One entry per image, in page order. A screenshot linked from several places
     // (a case and its review) is shown once, captioned with every name.
     const nameOf = (a) => {
+      if (a.dataset.caption) return a.dataset.caption;
       const card = a.closest(".case");
       if (card) return card.querySelector(".case__name")?.textContent.trim() || "";
       const cap = a.closest("figcaption");

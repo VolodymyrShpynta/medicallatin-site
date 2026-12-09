@@ -1450,6 +1450,7 @@ strong { font-weight: 600; }
 .course + .course { margin-top: 2rem; }
 .course > * + * { margin-top: 1.25rem; }
 .course > h3 { margin-top: 2.5rem; }
+.course > h4 { margin-top: 2rem; }
 .course > h2 { padding-right: 3.5rem; font-size: 2rem; }
 @media (min-width: 40em) {
   .course { padding: 2.75rem 2.5rem 2.5rem; }
@@ -1591,6 +1592,35 @@ strong { font-weight: 600; }
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.1;
+}
+
+/* Story screenshots: a masonry of thumbnails that open in the viewer */
+.shots {
+  columns: 2 8rem;
+  column-gap: 0.875rem;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48em) {
+  .shots { columns: 3 12rem; }
+}
+.shots li {
+  break-inside: avoid;
+  margin-bottom: 0.875rem;
+}
+.shots a {
+  display: block;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  cursor: zoom-in;
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Express course: the two formats side by side, as the landing's price cards */
@@ -2847,6 +2877,7 @@ strong { font-weight: 600; }
     .quote,
     .method li,
     .plan,
+    .shots a,
     .pubs li { transition: transform 0.25s ease, box-shadow 0.25s ease; }
     .offers li:hover {
       transform: translateY(-4px);
@@ -2856,6 +2887,7 @@ strong { font-weight: 600; }
     .quote:hover,
     .method li:hover,
     .plan:hover,
+    .shots a:hover,
     .pubs li:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-lift);
