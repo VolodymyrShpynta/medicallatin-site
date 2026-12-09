@@ -16,6 +16,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://medicallatin.com/en/about/"/>
   </url>
   <url>
+    <loc>https://medicallatin.com/materialy/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://medicallatin.com/materialy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://medicallatin.com/en/materials/"/>
+  </url>
+  <url>
     <loc>https://medicallatin.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="uk" href="https://medicallatin.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://medicallatin.com/en/"/>
@@ -29,5 +34,10 @@
     <loc>https://medicallatin.com/en/about/</loc>
     <xhtml:link rel="alternate" hreflang="uk" href="https://medicallatin.com/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://medicallatin.com/en/about/"/>
+  </url>
+  <url>
+    <loc>https://medicallatin.com/en/materials/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://medicallatin.com/materialy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://medicallatin.com/en/materials/"/>
   </url>
 </urlset>
