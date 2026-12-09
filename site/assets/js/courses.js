@@ -30,7 +30,7 @@
 
   // Express programme: three tabs (Lessons 1–2 / 3–4 / 5–6), keyboard as in the ARIA
   // tabs pattern: arrows, Home and End move between tabs.
-  document.querySelectorAll(".days").forEach((days, d) => {
+  document.querySelectorAll(".days:not(.days--static)").forEach((days, d) => {
     const blocks = Array.from(days.querySelectorAll(".days__block"));
     if (blocks.length < 2) return;
     const list = document.createElement("div");
