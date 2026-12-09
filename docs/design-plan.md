@@ -752,8 +752,9 @@ there too (README, "Prices").
 ## 18. Halyna's Drive materials (9 Dec 2026)
 
 Halyna shared a Google Drive folder with four subfolders, each with a short brief and
-its resources. Volodymyr's choices: the English site gets everything too; the
-materials themselves stay in Ukrainian there; exercises are linked, not embedded; the
+its resources. Volodymyr's choices: the English site gets everything too, with the
+tables translated into English (at first they stayed in Ukrainian; translated on the
+same day at his request); exercises are linked, not embedded; the
 two guides she sent as screenshots are typed out as page text; the homeopathy lines
 stay, with a note; prices of the new courses are «за запитом» / "on request"; VIVA
 LATINA's LATINUM course starts on 19 April 2027; both sign-up forms list the new
@@ -764,7 +765,7 @@ courses.
 wide screens, then one card per section:
 - four LearningApps exercises, as link cards that open in a new tab;
 - three PDFs to download, with their page count and size;
-- 60 frequent diagnoses (Latin and Ukrainian);
+- 60 frequent diagnoses (Latin with a Ukrainian or English translation);
 - wounds, habitus, pulse and face, in columns that balance on wide screens;
 - prescription abbreviations, as a table;
 - what is written with a capital letter (typed from her screenshots);
@@ -772,8 +773,15 @@ wide screens, then one card per section:
   note that this isn't medical advice;
 - a closing call to sign up.
 
-On the English page the headings, introductions and table headers are in English;
-the Ukrainian material sits in `lang="uk"` blocks, so screen readers switch language.
+On the English page everything is in English except the Latin. The English is my
+translation of Halyna's Ukrainian, with the usual English medical terms (for
+example *pulsus filiformis*, thready pulse; *pneumonia non nosocomialis*,
+community-acquired pneumonia) and British spelling, as on the rest of the site. A
+few lines follow her Ukrainian closely rather than the usual English term:
+*tussis convulsiva chronica* is "chronic convulsive cough", not whooping cough, and
+*pulsus celer* / *tardus* are "quick" / "slow", kept apart from *frequens* / *rarus*
+("frequent" / "infrequent", the rate). The exercises and PDFs it links to stay in
+Ukrainian and say so.
 
 **Header.** A fifth menu item no longer fits beside the buttons between 1024 and
 1280 px, so the full menu now shows from 80em (1280 px); below that, the ☰ drawer

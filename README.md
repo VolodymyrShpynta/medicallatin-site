@@ -30,7 +30,7 @@ To check the site exactly as Cloudflare will serve it, with `site/_headers` and 
 | [`site/`](site/) | Everything that is published. |
 | [`tools/create-google-forms.gs`](tools/create-google-forms.gs) | Google Apps Script that creates the two booking forms and their answers sheet in Halyna's Google account ([docs/google-form.md](docs/google-form.md)). Not published. |
 | `site/index.html`, `courses/`, `about/`, `materialy/` | Ukrainian pages, with prices. `materialy/` is the free materials page: links to Halyna's LearningApps exercises, three PDFs, and reference tables (diagnoses, wounds and pulse, prescription abbreviations, capital letters, medicinal plants). |
-| `site/en/…` | English pages, same structure (`en/materials/`), prices in US dollars. The English materials page keeps the materials themselves in Ukrainian, marked `lang="uk"`. |
+| `site/en/…` | English pages, same structure (`en/materials/`), prices in US dollars. The English materials page has the same tables translated into English; only the exercises and PDFs it links to are in Ukrainian. |
 | `site/assets/css/site.css` | All styles; colour tokens for the light theme, the dark theme and each course (tint, accent, ink, icon) are at the top. The look follows Halyna's express-course landing ([design plan §16](docs/design-plan.md#16-redesign-in-the-landings-style-28-nov-2026)); motion and interactivity are at the end ([§17](docs/design-plan.md#17-course-colours-and-interactivity-28-nov-2026)). |
 | `site/assets/js/term.js` | The hero's «Розібрати інший термін» switcher. |
 | `site/assets/js/ui.js` | Every page: the phone menu drawer, the hero figures counting up, the dots under the swipeable reviews and the viewer for the review screenshots (previous / next, zoom). A link's `data-caption` names it in the viewer. |
@@ -68,9 +68,9 @@ in all eight pages. When you change one, change it everywhere.
   запитом» / "on request" until Halyna sets prices. VIVA LATINA's LATINUM course
   starts on 19.04.2027 (both courses pages).
 - **Free materials** (`materialy/index.html`) and its English twin
-  (`en/materials/index.html`) share the same content: when a table or link changes in
-  one, change the other. New PDFs go in `site/assets/files/` with a Latin-letter file
-  name.
+  (`en/materials/index.html`) have the same tables, the English one translated: when
+  a table or link changes in one, change the other, keeping the Latin identical. New
+  PDFs go in `site/assets/files/` with a Latin-letter file name.
 - **Latin** is always wrapped in `<span lang="la">…</span>`; that sets it in italic
   Cormorant Garamond
   and tells screen readers to switch language.

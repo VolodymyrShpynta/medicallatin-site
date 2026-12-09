@@ -58,7 +58,8 @@ used: Canva's licence covers them only inside Canva designs.
 
 The tables on the free materials page are typed from her document in that folder
 and from two guides she shared as screenshots (prescription abbreviations, capital
-letters). The exercises are hers on LearningApps.org and are linked, not copied.
+letters); the English page's tables are translated from them. The exercises are hers
+on LearningApps.org and are linked, not copied.
 
 ## Made for this site
 
