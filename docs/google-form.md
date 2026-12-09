@@ -43,16 +43,37 @@ label (see "If the form ever moves onto the site").
   «Анкети UA» and «Forms EN». It isn't shared with anyone. Email notifications for new
   answers are on for both forms.
 - **The script** that built them is saved in her Apps Script as «LinguaLatina:
-  створення анкет для сайту». Don't run it again: every run creates new forms.
+  створення анкет для сайту». Don't run `createForms` again: every run creates new
+  forms. To change the options later, see "Change the options of the live forms".
 - **Checked from a signed-out browser:**
   - both forms open without signing in;
   - all 11 questions show, 8 of them required;
   - the username and length rules reject bad answers with their messages.
 - **Tested end to end (29 Nov 2026):** a test answer through each form showed the
   thank-you page with its link back to the site, and the notification email arrived.
-- **On the site:** the 22 form buttons (11 per language) link to these forms. A
+- **Updated 9 Dec 2026:** «Що вас цікавить?» / "What are you interested in?" gained
+  the exam preparation and the two VIVA LATINA courses. Checked signed out: every
+  question's options match the script.
+- **On the site:** the 30 form buttons (15 per language) link to these forms. A
   changed form keeps its address, so the site only needs editing if a form is replaced
   by a new one.
+
+## Change the options of the live forms
+
+When a course is added or renamed, change the options in the script and run
+`updateChoices` rather than editing each form by hand:
+1. In [`tools/create-google-forms.gs`](../tools/create-google-forms.gs), edit the
+   choices in `FORMS` (both languages) and the tables under "The questions" below.
+2. Signed in to Halyna's account, open her Apps Script project «LinguaLatina:
+   створення анкет для сайту» and replace the code with the script.
+3. Fill in `LIVE_FORM_IDS`: each form's ID is the part of its edit link between
+   `/forms/d/` and `/edit`. They aren't kept in this repo.
+4. **Save**, choose `updateChoices` and click **Run**. The log says "options updated"
+   for each form.
+
+It rewrites the options of every checkbox and multiple-choice question to match the
+script, so a change made by hand in a form is lost unless it's in the script too.
+Answers already received don't change.
 
 ## Create them with the script (about 5 minutes)
 
@@ -196,7 +217,7 @@ Description: «Кілька питань, щоб я підібрала форм�
 | 5 | Що зараз найскладніше? | Checkboxes | No | Вимова і наголос / Іменник, неузгоджене означення / Прикметник, узгоджене означення / Рецептура / Клінічна термінологія / Лексика / Не знаю, з чого почати |
 | 6 | Коли у вас ПК або іспит? | Short answer | No | |
 | 7 | За який час хочете досягти результату? | Multiple choice | Yes | До тижня / 2–4 тижні / 1–2 місяці / Протягом семестру або року |
-| 8 | Що вас цікавить? | Checkboxes | Yes | Основний курс «Медична латина» за 2 місяці / Експрес-курс: 6 днів перед ПК / Інтенсив «Впевнена вимова»: 3 дні / Пробне заняття з діагностикою рівня знань / Індивідуальні заняття (разові або абонемент) / Підготовка до вступу (для школярів) / Ще не знаю |
+| 8 | Що вас цікавить? | Checkboxes | Yes | Основний курс «Медична латина» за 2 місяці / Експрес-курс: 6 днів перед ПК / Підготовка до ПК чи іспиту (індивідуально або в парі) / Інтенсив «Впевнена вимова»: 3 дні / Пробне заняття з діагностикою рівня знань / Індивідуальні заняття (разові або абонемент) / Підготовка до вступу (для школярів) / VIVA LATINA: курс «LATINUM: Past & Praesent» / VIVA LATINA: курс «LATINA: Lingua, Historia, Culturae» / Ще не знаю |
 | 9 | Який формат вам зручніший? | Checkboxes | Yes | Міні-група / Індивідуально / У записі (лише модуль «Іменник») / Ще не знаю |
 | 10 | Коли вам зручно займатися? (дні, час, часовий пояс) | Short answer | No | |
 | 11 | Згода | Checkbox | Yes | Погоджуюся, щоб Галина Шпинта використала мої відповіді лише для зв’язку щодо навчання. |
@@ -215,7 +236,7 @@ It takes 2 minutes."
 | 5 | What is hardest for you right now? | Checkboxes | No | Pronunciation and stress / Nouns and non-agreed attributes / Adjectives and agreed attributes / Prescriptions / Clinical terminology / Vocabulary / I don't know where to start |
 | 6 | When is your module test or exam? | Short answer | No | |
 | 7 | How soon do you want results? | Multiple choice | Yes | Within a week / 2–4 weeks / 1–2 months / Over a semester or year |
-| 8 | What are you interested in? | Checkboxes | Yes | Main course “Medical Latin” in 2 months / Express course: 6 days before your final module test / “Confident Pronunciation” intensive: 3 days / Trial lesson with a level test / One-to-one lessons (single or a package) / University entrance preparation (for schoolchildren) / Not sure yet |
+| 8 | What are you interested in? | Checkboxes | Yes | Main course “Medical Latin” in 2 months / Express course: 6 days before your final module test / Module test or exam preparation (one-to-one or in a pair) / “Confident Pronunciation” intensive: 3 days / Trial lesson with a level test / One-to-one lessons (single or a package) / University entrance preparation (for schoolchildren) / VIVA LATINA: the “LATINUM: Past & Praesent” course / VIVA LATINA: the “LATINA: Lingua, Historia, Culturae” course / Not sure yet |
 | 9 | Which format suits you? | Checkboxes | Yes | Mini-group / One-to-one / Recorded (noun module only) / Not sure yet |
 | 10 | When can you study? (days, time, time zone) | Short answer | No | |
 | 11 | Consent | Checkbox | Yes | I agree that Halyna Shpynta may use my answers only to contact me about lessons. |

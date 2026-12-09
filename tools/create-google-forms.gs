@@ -11,12 +11,20 @@
  *      the site, plus the edit links and the answers sheet.
  * Run it once: every run creates new forms.
  *
+ * To change the options of the live forms later (say, a new course), edit FORMS, paste
+ * the file into the same project, fill in LIVE_FORM_IDS and run "updateChoices". It
+ * rewrites every checkbox and multiple-choice question's options to match FORMS; answers
+ * already received stay as they are.
+ *
  * What it can't set (do it by hand in each form, see docs/google-form.md):
  *   - email notifications for new responses (Responses → ⋮);
  *   - the theme colour, if wanted.
  */
 
 const USERNAME_PATTERN = '^\\s*@?[A-Za-z0-9._]{1,32}(\\s*[,/ ]\\s*@?[A-Za-z0-9._]{1,32})?\\s*$';
+
+// For updateChoices: each live form's ID, the part between /forms/d/ and /edit in its edit link.
+const LIVE_FORM_IDS = { UA: '', EN: '' };
 
 const FORMS = [
   {
@@ -42,9 +50,11 @@ const FORMS = [
       { type: 'choice', title: 'За який час хочете досягти результату?', required: true, choices: [
         'До тижня', '2–4 тижні', '1–2 місяці', 'Протягом семестру або року'] },
       { type: 'checkbox', title: 'Що вас цікавить?', required: true, choices: [
-        'Основний курс «Медична латина» за 2 місяці', 'Експрес-курс: 6 днів перед ПК', 'Інтенсив «Впевнена вимова»: 3 дні',
+        'Основний курс «Медична латина» за 2 місяці', 'Експрес-курс: 6 днів перед ПК',
+        'Підготовка до ПК чи іспиту (індивідуально або в парі)', 'Інтенсив «Впевнена вимова»: 3 дні',
         'Пробне заняття з діагностикою рівня знань', 'Індивідуальні заняття (разові або абонемент)',
-        'Підготовка до вступу (для школярів)', 'Ще не знаю'] },
+        'Підготовка до вступу (для школярів)', 'VIVA LATINA: курс «LATINUM: Past & Praesent»',
+        'VIVA LATINA: курс «LATINA: Lingua, Historia, Culturae»', 'Ще не знаю'] },
       { type: 'checkbox', title: 'Який формат вам зручніший?', required: true, choices: [
         'Міні-група', 'Індивідуально', 'У записі (лише модуль «Іменник»)', 'Ще не знаю'] },
       { type: 'text', title: 'Коли вам зручно займатися? (дні, час, часовий пояс)', required: false, max: 150,
@@ -77,8 +87,10 @@ const FORMS = [
         'Within a week', '2–4 weeks', '1–2 months', 'Over a semester or year'] },
       { type: 'checkbox', title: 'What are you interested in?', required: true, choices: [
         'Main course “Medical Latin” in 2 months', 'Express course: 6 days before your final module test',
-        '“Confident Pronunciation” intensive: 3 days', 'Trial lesson with a level test',
-        'One-to-one lessons (single or a package)', 'University entrance preparation (for schoolchildren)', 'Not sure yet'] },
+        'Module test or exam preparation (one-to-one or in a pair)', '“Confident Pronunciation” intensive: 3 days',
+        'Trial lesson with a level test', 'One-to-one lessons (single or a package)',
+        'University entrance preparation (for schoolchildren)', 'VIVA LATINA: the “LATINUM: Past & Praesent” course',
+        'VIVA LATINA: the “LATINA: Lingua, Historia, Culturae” course', 'Not sure yet'] },
       { type: 'checkbox', title: 'Which format suits you?', required: true, choices: [
         'Mini-group', 'One-to-one', 'Recorded (noun module only)', 'Not sure yet'] },
       { type: 'text', title: 'When can you study? (days, time, time zone)', required: false, max: 150,
@@ -130,6 +142,23 @@ function createForms() {
   Logger.log(['', ...lines, '', 'Next: open each form and check it, turn on email notifications',
     '(Responses → ⋮ → Get email notifications for new responses), and open each',
     'forms.gle link in a private window to make sure anyone can answer.'].join('\n'));
+}
+
+function updateChoices() {
+  FORMS.forEach((spec) => {
+    const id = LIVE_FORM_IDS[spec.key];
+    if (!id) throw new Error(`Fill in LIVE_FORM_IDS.${spec.key} first.`);
+    const form = FormApp.openById(id);
+    const items = form.getItems();
+    spec.questions.filter((q) => q.choices).forEach((q) => {
+      const found = items.find((i) => i.getTitle() === q.title);
+      if (!found) throw new Error(`${spec.key} form: no question “${q.title}”.`);
+      const item = q.type === 'checkbox' ? found.asCheckboxItem() : found.asMultipleChoiceItem();
+      item.setChoiceValues(q.choices);
+      if (q.other) item.showOtherOption(true);
+    });
+    Logger.log(`${spec.key} form: options updated.`);
+  });
 }
 
 function addQuestion(form, q) {
