@@ -86,9 +86,7 @@ grep -rn "data-placeholder" site
 When you fill one in, remove the `data-placeholder` attribute. For links, replace the
 `#todo-…` `href` as well.
 
-| Name | What's needed |
-|---|---|
-| `GOOGLE_SCHOLAR_URL` | Her Google Scholar profile. |
+None are left: the last one, her Google Scholar profile, was filled on 9 Dec 2026.
 
 ## Publishing (Cloudflare Pages)
 

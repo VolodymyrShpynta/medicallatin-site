@@ -20,7 +20,6 @@ delivered to Halyna's mailbox. Every DNS record in use is listed in
 
 Still open:
 
-- the remaining placeholders ([step 0](#0-pre-launch-checklist));
 - Halyna's open question on the recorded «Іменник» module
   ([design plan §14](design-plan.md#14-revision-after-halynas-feedback-23-nov-2026));
 - the phone and Instagram checks ([step 7](#7-check-the-live-site));
@@ -59,7 +58,7 @@ that account too.
 
 ## 0. Pre-launch checklist
 
-- [ ] **No placeholders left.** This must print nothing:
+- [x] **No placeholders left** (since 9 Dec 2026). This must print nothing:
 
   ```bash
   cd /c/dev/tools/GitRepo/medicallatin-site
