@@ -484,6 +484,7 @@ element.
 | Reviews | Review slides in the course, story and express decks (transcribed); Aleksandra's from the same screenshot as Dasha's; Nora's from Halyna's express-course landing |
 | Publications | Screenshot of the six book covers |
 | Hero terms | Level test, block 5; *bradykinesia*, *xanthodermia* and *hysterectomia* from her express-course landing |
+| Free materials, exam preparation, VIVA LATINA, express-course reviews | Her Google Drive folder «Medicallatin» (Dec 2026, §18) |
 
 Stock photos inside the Canva slides (libraries, statues, doctors) are **not** used:
 their licence covers use inside Canva designs, not on their own. Only photos of
@@ -747,3 +748,65 @@ with both names.
 class="calc__data">` block at the end of `courses/index.html` and `en/courses/index.html`.
 They are the same prices as the tables on the page: when a price changes, change it
 there too (README, "Prices").
+
+## 18. Halyna's Drive materials (9 Dec 2026)
+
+Halyna shared a Google Drive folder with four subfolders, each with a short brief and
+its resources. Volodymyr's choices: the English site gets everything too; the
+materials themselves stay in Ukrainian there; exercises are linked, not embedded; the
+two guides she sent as screenshots are typed out as page text; the homeopathy lines
+stay, with a note; prices of the new courses are «за запитом» / "on request"; VIVA
+LATINA's LATINUM course starts on 19 April 2027; both sign-up forms list the new
+courses.
+
+**Free materials page** (`/materialy/`, `/en/materials/`; «Безкоштовні матеріали» /
+"Free materials" in the menu). The courses page's layout: a page index with icons on
+wide screens, then one card per section:
+- four LearningApps exercises, as link cards that open in a new tab;
+- three PDFs to download, with their page count and size;
+- 60 frequent diagnoses (Latin and Ukrainian);
+- wounds, habitus, pulse and face, in columns that balance on wide screens;
+- prescription abbreviations, as a table;
+- what is written with a capital letter (typed from her screenshots);
+- 25 medicinal plants: Latin name, the story behind it, use in homeopathy, under a
+  note that this isn't medical advice;
+- a closing call to sign up.
+
+On the English page the headings, introductions and table headers are in English;
+the Ukrainian material sits in `lang="uk"` blocks, so screen readers switch language.
+
+**Header.** A fifth menu item no longer fits beside the buttons between 1024 and
+1280 px, so the full menu now shows from 80em (1280 px); below that, the ☰ drawer
+takes over at every width.
+
+**Two new courses on the Courses page**, each with its own colour and icon (contrast
+on the tint, light / dark: text 13.2 / 12.2 and 12.8 / 12.5; secondary text 6.3 / 6.7
+and 6.1 / 6.8; course ink 6.8 / 8.2 and 7.1 / 8.4):
+
+| Course | Icon | Tint (light / dark) | Accent (light / dark) | Ink (light / dark) |
+|---|---|---|---|---|
+| Exam preparation | Target | `#E1E8EF` / `#222B34` | `#8EA4B8` / `#5D7187` | `#36506A` / `#AFC6DC` |
+| VIVA LATINA | Temple | `#E7E2F0` / `#2A2636` | `#9D8FBF` / `#6D6394` | `#4E3F7A` / `#C9BEEB` |
+
+- **Preparation for the final module test or exam** follows the express course: it
+  is built on that programme, adjusted after the trial (diagnostic) lesson.
+- **VIVA LATINA** comes after the one-to-one lessons: Latin beyond medicine, with
+  two courses, «LATINUM: Past & Praesent» and «LATINA: Lingua, Historia, Culturae».
+  Each is shown in a white sub-card.
+- Both have home-page cards too.
+
+**Express-course reviews.** Under the express course's results: seven review
+screenshots from her Instagram stories, then the post-course survey (an average of
+5.00 from 6 answers) and five survey screenshots. The thumbnails sit in a masonry of
+two columns (three from 48em) and open in the screenshot viewer, which takes each
+caption from the link's `data-caption`.
+
+**Flagged to Halyna, published as she wrote them:**
+- the origins given for some plant names (Arnica, Thuja, Tilia, Ginkgo, chamomile
+  "in Egypt") are doubtful;
+- the wound list joins her document and her PDF (12 types);
+- VIVA LATINA's «Паралелі з латинською, українською та німецькою граматикою» is
+  kept word for word;
+- «діагностичне заняття» links to the trial lesson, which includes the level test;
+- her Canva presentation link opens the design for editing by anyone with it. It
+  isn't used on the site, but she may want to share it as view-only.

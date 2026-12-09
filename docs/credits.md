@@ -21,10 +21,12 @@ the redesign.
 ## Images
 
 All photos and screenshots come from the materials Halyna Shpynta supplied for this
-site (her Canva presentations as PDF and three Instagram-story screenshots). They show
-her, her documents, her books and her students. Volodymyr confirmed that the students
-agreed to the use of their names, photos and messages (see
-[design-plan.md](design-plan.md), §2).
+site: her Canva presentations as PDF and three Instagram-story screenshots (Nov 2026),
+and her Google Drive folder «Medicallatin» (Dec 2026). They show her, her documents,
+her books, her students and their messages. For the November materials Volodymyr
+confirmed that the students agreed to the use of their names, photos and messages (see
+[design-plan.md](design-plan.md), §2). The express-course screenshots of December were
+already public in Halyna's Instagram stories, and she supplied them for the site.
 
 The only edits were cropping (to remove phone and Instagram interface) and conversion
 to WebP. Stock photos inside the Canva designs (libraries, statues, doctors) are **not**
@@ -43,6 +45,20 @@ used: Canva's licence covers them only inside Canva designs.
 | `diplomas-covers-360/720.webp` | Associate professor certificate and Candidate of Sciences diploma | `Screenshot_20261117-230156` |
 | `diploma-candidate-360/720.webp` | Open Candidate of Sciences diploma | `Screenshot_20261117-230200` |
 | `books-480/900.webp` | Covers of six publications | `Screenshot_20261117-230209` |
+| `express/review-1.webp` … `review-7.webp`, each with a `-480` thumbnail | Students' reviews of the express course | Drive folder «Розширення експрес курсу», her Instagram-story screenshots (one duplicate left out) |
+| `express/survey-1.webp` … `survey-5.webp`, each with a `-480` thumbnail | Charts and answers from her post-course survey | Same folder |
+
+## Files
+
+| File in `site/assets/files/` | What it is | Source |
+|---|---|---|
+| `latynski-vyrazy-u-medychnii-praktytsi.pdf` | Latin expressions used in medical practice (1 page) | Halyna's Drive folder «Безкоштовні матеріали», published unchanged under a Latin-letter name |
+| `latynski-aforyzmy.pdf` | Latin aphorisms and their stories (3 pages) | Same folder |
+| `vydy-ran-pulsu-oblychchia-habitus.pdf` | Types of wounds, pulse, face and habitus (2 pages) | Same folder |
+
+The tables on the free materials page are typed from her document in that folder
+and from two guides she shared as screenshots (prescription abbreviations, capital
+letters). The exercises are hers on LearningApps.org and are linked, not copied.
 
 ## Made for this site
 
@@ -51,5 +67,5 @@ used: Canva's licence covers them only inside Canva designs.
 | `site/favicon.svg` | The logo mark: the sprig from Halyna's express-course landing in an espresso circle (since 28 Nov 2026). |
 | `site/assets/og/og-uk.png`, `og-en.png` | Link-preview cards rendered from the site's own CSS and fonts, in the landing's style. |
 | `site/assets/img/deco/sprig.svg` and the sprig in the header logo | Line art from Halyna's express-course landing (a Gemini Canvas page she made and approved for this use): a sprig in a dashed circle. Redrawn as a self-contained SVG. |
-| `site/assets/img/icons/*.svg` | Course icons (book, lightning, speech bubble, magnifier, person) and a calculator icon. Drawn for this site as simple line shapes in the landing's stroke style; not copied from an icon set. |
+| `site/assets/img/icons/*.svg` | Course icons (book, lightning, speech bubble, magnifier, person, target, temple), a calculator icon and the materials page's icons (task, download, list, pulse, capsule, letter, leaf, external link). Drawn for this site as simple line shapes in the landing's stroke style; not copied from an icon set. |
 | `site/assets/img/deco/rome-skyline.svg`, `library.svg` | Flat silhouettes of Rome (temple columns, an arch, pines, the Colosseum, ruins) and of an arched bookcase. Drawn for this site from simple geometric shapes at Halyna's request; not traced from any photo or artwork, so no third-party licence applies. The Canva stock images of libraries and statues are still not used. |

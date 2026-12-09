@@ -322,6 +322,10 @@ Expect `404`. In a browser, that address shows the bilingual "page not found" pa
   language.
 - [ ] Telegram and WhatsApp links open the right app; the email link opens a new
   message to `info@medicallatin.com`.
+- [ ] **Безкоштовні матеріали** / "Free materials": the three PDFs download and open,
+  and the LearningApps exercises open in a new tab.
+- [ ] Courses page, express course: a review screenshot opens in the viewer, and the
+  arrows step through all 12.
 - [ ] Open the link **inside Instagram** (for example, send it to yourself in a
   Direct message): that in-app browser is where most students will see the site.
 - [ ] **Link preview:** paste `https://medicallatin.com` into a Telegram or Instagram

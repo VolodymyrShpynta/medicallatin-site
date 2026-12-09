@@ -29,16 +29,18 @@ To check the site exactly as Cloudflare will serve it, with `site/_headers` and 
 |---|---|
 | [`site/`](site/) | Everything that is published. |
 | [`tools/create-google-forms.gs`](tools/create-google-forms.gs) | Google Apps Script that creates the two booking forms and their answers sheet in Halyna's Google account ([docs/google-form.md](docs/google-form.md)). Not published. |
-| `site/index.html`, `courses/`, `about/` | Ukrainian pages, with prices. |
-| `site/en/…` | English pages, same structure, prices in US dollars. |
+| `site/index.html`, `courses/`, `about/`, `materialy/` | Ukrainian pages, with prices. `materialy/` is the free materials page: links to Halyna's LearningApps exercises, three PDFs, and reference tables (diagnoses, wounds and pulse, prescription abbreviations, capital letters, medicinal plants). |
+| `site/en/…` | English pages, same structure (`en/materials/`), prices in US dollars. The English materials page keeps the materials themselves in Ukrainian, marked `lang="uk"`. |
 | `site/assets/css/site.css` | All styles; colour tokens for the light theme, the dark theme and each course (tint, accent, ink, icon) are at the top. The look follows Halyna's express-course landing ([design plan §16](docs/design-plan.md#16-redesign-in-the-landings-style-28-nov-2026)); motion and interactivity are at the end ([§17](docs/design-plan.md#17-course-colours-and-interactivity-28-nov-2026)). |
 | `site/assets/js/term.js` | The hero's «Розібрати інший термін» switcher. |
-| `site/assets/js/ui.js` | Every page: the phone menu drawer, the hero figures counting up, the dots under the swipeable reviews and the viewer for the review screenshots (previous / next, zoom). |
+| `site/assets/js/ui.js` | Every page: the phone menu drawer, the hero figures counting up, the dots under the swipeable reviews and the viewer for the review screenshots (previous / next, zoom). A link's `data-caption` names it in the viewer. |
 | `site/assets/js/courses.js` | Courses pages: the express programme as tabs, the Basis / Medium / Maxi switch, the page index following the course being read, and the price calculator. |
 | `site/assets/js/express.js` | On the courses pages: the express course's 3-question quiz and the ready-message helper for Direct. Without JavaScript the quiz answers stay readable and the helper is hidden. |
 | `site/assets/js/theme.js` | The light/dark switch in the header. The site opens light for everyone; dark only when chosen. Loaded in `<head>` without `defer`, so a saved choice applies before the page paints. |
 | `site/assets/img/deco/` | The landing's sprig (hero), the Rome skyline (footer) and the library bookcase (Courses and About), drawn into the page faintly with CSS masks. |
-| `site/assets/img/icons/` | The course icons (book, lightning, speech bubble, magnifier, person) and the calculator icon, drawn in the course colours with CSS masks. |
+| `site/assets/img/icons/` | The course icons (book, lightning, speech bubble, magnifier, person, target, temple), the calculator icon and the materials page's icons, drawn in the course colours with CSS masks. |
+| `site/assets/img/express/` | Express-course review screenshots from Halyna's Instagram stories and her survey charts, each as a full image and a 480 px thumbnail. |
+| `site/assets/files/` | The free PDFs. Git treats them as binary (`.gitattributes`). |
 | `site/_headers` | Cloudflare Pages headers: a self-only Content-Security-Policy, and a long cache for fonts only. |
 | `site/404.html` | Bilingual "page not found". |
 | `site/sitemap.xml`, `robots.txt` | For search engines. |
@@ -47,7 +49,7 @@ To check the site exactly as Cloudflare will serve it, with `site/_headers` and 
 ## Editing content
 
 Each page is a complete HTML file, so the header, footer and booking bar are repeated
-in all six pages. When you change one, change it everywhere.
+in all eight pages. When you change one, change it everywhere.
 
 - **Prices** appear in the Ukrainian `index.html` (overview) and `courses/index.html`
   (details), and in the price calculator's data at the end of `courses/index.html`
@@ -59,9 +61,16 @@ in all six pages. When you change one, change it everywhere.
   9.03.2027, and the 30.01 booking deadline) appear in `index.html`,
   `courses/index.html`, `en/index.html` and `en/courses/index.html`.
 - **Course colours:** each course block carries `data-course="main"`, `express`,
-  `pronunciation`, `trial` or `individual`, which picks its tint, accent cap and icon.
-  Use the same value in the home offers list, the courses page index and the course
-  section.
+  `exam`, `pronunciation`, `trial`, `individual` or `viva`, which picks its tint,
+  accent cap and icon. Use the same value in the home offers list, the courses page
+  index and the course section.
+- **Prices on request:** the exam preparation and both VIVA LATINA courses show «за
+  запитом» / "on request" until Halyna sets prices. VIVA LATINA's LATINUM course
+  starts on 19.04.2027 (both courses pages).
+- **Free materials** (`materialy/index.html`) and its English twin
+  (`en/materials/index.html`) share the same content: when a table or link changes in
+  one, change the other. New PDFs go in `site/assets/files/` with a Latin-letter file
+  name.
 - **Latin** is always wrapped in `<span lang="la">…</span>`; that sets it in italic
   Cormorant Garamond
   and tells screen readers to switch language.
@@ -69,10 +78,12 @@ in all six pages. When you change one, change it everywhere.
 - **Contacts** (Instagram, Telegram, WhatsApp, `info@medicallatin.com`) are in the
   "Як записатися" / "How to sign up" section of both home pages. The Direct link
   also appears in every page's header and booking bar.
-- **Booking forms:** the «Анкета» / "Form" buttons on all three pages of each
+- **Booking forms:** the «Анкета» / "Form" buttons on all four pages of each
   language link to Halyna's Google Forms, with a `?hl=uk` / `?hl=en` language hint.
   Google's own labels still follow the visitor's browser language
-  ([docs/google-form.md](docs/google-form.md)).
+  ([docs/google-form.md](docs/google-form.md)). When a course is added, add it to the
+  forms' «Що вас цікавить?» question too (same doc, "Change the options of the live
+  forms").
 
 ### Placeholders
 
@@ -102,7 +113,6 @@ Email Routing; setup and the mail DNS records (MX, SPF, DKIM, DMARC) are in
 [step 9 of the guide](docs/deployment.md#9-set-up-infomedicallatincom).
 
 Still to do on the live site:
-- fill in or remove every placeholder;
 - have Halyna confirm the stress marks and part meanings of the six hero terms
   (*endocarditis*, *tachycardia*, *bradykinesia*, *chlorodontia*, *xanthodermia*,
   *hysterectomia*).
