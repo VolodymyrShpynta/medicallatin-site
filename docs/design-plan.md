@@ -7,6 +7,9 @@ What changed and why is in §14.
 **Redesigned** on 28 Nov 2026 in the style of Halyna's express-course landing: its
 colours, fonts and components. §16 is the current visual system and overrides the
 colour and type sections (§4, §5) where they differ.
+**Reworked for selling** on 30 Dec 2026: the site leads with what can be bought, the
+booking form is the main action, one bronze replaces the colour per course, and only
+motion that answers a click is left. §20 overrides §16 and §17 where they differ.
 
 ## 1. The brief, restated
 
@@ -840,3 +843,146 @@ itself after the date.
   now links her Google Scholar profile, right after the dissertation, monograph and
   workbooks. The link has no `hl` parameter, so Google uses the visitor's language
   (`hl=ua` in her message isn't a language code; Ukrainian is `uk`).
+
+## 20. Sales redesign (30 Dec 2026)
+
+Volodymyr asked for a more commercial, professional site, focused on selling the
+courses and one-to-one lessons. Before it, the first screen sold a teaching method (the
+headline and the dissected term), every button came as an equal pair («Написати в
+Direct» / «Заповнити анкету»), seven offers had equal weight in seven pastel colours,
+the first price was about 5000 px down on a phone, and the courses page was 24,700 px
+long on a phone, with the express prices below its reviews and survey.
+
+**His decisions:**
+- **Main action:** the booking form, opened with the course already ticked; Direct stays
+  as the second choice.
+- **Look:** keep Halyna's fonts, parchment and bronze; drop the pastel colour per course;
+  calmer and more structured.
+- **Scope:** every page, in both languages.
+- **Focus:** left to me. The main course, the express course and one-to-one lessons,
+  with the trial lesson as the low-risk first step. Exam preparation, Confident
+  Pronunciation and VIVA LATINA stay, with less weight.
+- **Removed:** the express course's Direct-message composer, and the ambient motion.
+- **Main course price:** «від 4400 грн», with the 899 грн recorded module on its own line.
+- **No payment FAQ** until Halyna gives the facts.
+- **One-to-one lesson rules:** a lesson can be cancelled once a month, and moved with
+  more than 6 hours' notice.
+
+**Audience and job.** Most visitors are Ukrainian medical, dental and pharmacy students
+who come from Instagram on a phone, worried about the ПК and short on time; some are
+schoolchildren or their parents; foreign students read /en/. The first screen should
+match the visitor's situation to one offer, show its price and start, and open the form
+with that course ticked. Trust (results, her examiner background) comes next, then the
+detail.
+
+### The course finder (home pages)
+
+The hero's card asks «Яка у вас ситуація?» / "What's your situation?". Five choices,
+each showing one offer, with its start, price and a button to the form with that course
+ticked. Each match comes from Halyna's own descriptions of the courses.
+
+| Choice | Offer shown | Ticked in the form |
+|---|---|---|
+| «ПК уже скоро» / "My final test is soon" | Express course | Express course |
+| «До ПК 1–2 місяці» / "1–2 months until my test" | Main course (start 11.01.2027) | Main course |
+| «Хочу розібратися за семестр» / "I want to understand it this semester" | One-to-one lessons, students | One-to-one lessons + one-to-one format |
+| «Я школяр» / "I'm still at school" | One-to-one lessons, schoolchildren | One-to-one lessons + one-to-one format |
+| «Не знаю, з чого почати» / "I don't know where to start" | Trial lesson | Trial lesson |
+
+The choices are native radio buttons drawn as chips, in a labelled radio group. The
+offers are shown with `:has()`: only the chosen one appears. Without `:has()` all five are
+listed and the chips are hidden. It needs no JavaScript. The first choice, the express
+course, is selected on load.
+
+### Pages
+
+- **Home:**
+  1. The hero: a plain headline (her line «через логіку, а не зубріння», no longer
+     accented), what is taught and to whom, the finder, her credentials beside a small
+     photo (`halyna-face-96/192.webp`, cropped from her portrait), and the real
+     results (159, 164 and 172 points).
+  2. Courses and prices: the main course, the express course and one-to-one lessons as
+     cards, each with its price first and its button at the foot. The trial lesson is
+     the page's one espresso band. The other three courses are a list.
+  3. Results.
+  4. «Хто я» / About me.
+  5. How lessons work, with the dissected term beside the lesson notes: it shows the
+     method rather than opening the page.
+  6. How to sign up: the steps in the wider column, teaching in English beside them.
+- **Courses:**
+  - The sections run in sales order: main, express, one-to-one, trial, exam
+    preparation, pronunciation, VIVA LATINA, calculator.
+  - The page index is also a price list.
+  - Every course opens with a box: its price, its next start, «Записатися на …» and
+    «Запитати в Direct». The express course instead goes from its start dates straight
+    to its two formats, each with its own button.
+  - The calculator's button opens the form with the chosen course and format ticked.
+- **About and Materials:** her name is the About page's title. The closing card books
+  the trial lesson.
+- **Everywhere:** «Записатися» / "Sign up" (the form) is the first button in the header
+  and the booking bar, with Direct beside it.
+
+### Prefilled booking links
+
+Google Forms ticks a choice when the link carries `usp=pp_url&entry.<question>=<option
+text>`. The question IDs are public, in each form's page:
+
+| Form | «Що вас цікавить?» / "What are you interested in?" | «Який формат вам зручніший?» / "Which format suits you?" |
+|---|---|---|
+| UA | `entry.1867952222` | `entry.978172498` |
+| EN | `entry.1585744576` | `entry.931536650` |
+
+Checked in a signed-out browser: the links tick the course and the format in both
+forms. An option text in a link must match the form exactly. If an option is renamed
+(`updateChoices`), its links still open the form but tick nothing until they're updated
+([google-form.md](google-form.md)).
+
+### Visual system
+
+What stays from §16: Cormorant Garamond and Inter, parchment, espresso and bronze, the
+white cards, light by default, the logo, the footer skyline and the page-head bookcase.
+
+| Changed | Now |
+|---|---|
+| A pastel tint, accent and ink per course (§17) | One bronze for all; each course keeps its icon, in bronze |
+| Tracked uppercase labels over headings | Gone; section heads are left-aligned |
+| An italic bronze phrase in the headline | A plain headline |
+| Hero figures (17 років, з 2011, 80 %, 24/6), counting up | Her credentials as one sentence beside her photo |
+| The sprig line art behind the hero | Gone (the file too); the sprig stays in the logo |
+| The same soft shadow under every card | A border only; the finder keeps its shadow |
+| The advice under the cases on an espresso card | A note with a bronze rule; espresso marks the trial lesson |
+| Cards rising in, lifting on hover; parallax; a pulsing dot | Nothing moves on its own; menu, tabs, levels, viewer and finder still answer a click |
+| The discount note in the course's colours | Rust, the colour kept for deadlines (also the express price rise) |
+
+New colour pairs, light / dark (AA needs 4.5, or 3 for icons):
+
+| Pair | Light | Dark |
+|---|---|---|
+| Rust note text on its fill | 5.7 | 6.5 |
+| Rust deadline on a card | 6.5 | 7.3 |
+| Chosen chip | 15.3 | 15.0 |
+| Trial band text / secondary text | 15.3 / 9.7 | 12.3 / 7.6 |
+| Trial band button | 4.8 | 7.7 |
+| Muted text in the price box | 7.3 | 8.2 |
+| Muted text on the level fill | 6.4 | 5.0 |
+| Bronze icon on a card | 5.7 | 7.8 |
+
+### Review against the brief
+
+Several of the site's traits were defaults that appear whatever the subject: uppercase
+labels over every heading, an accented headline phrase, a "big number, small label"
+row, identical cards with the same shadow, and fade-ups and hover lifts on everything.
+They are gone. The palette itself (warm parchment, a serif display, a bronze accent) is
+also a common default, but here it is the brief: Halyna chose it, and Volodymyr kept
+it. So the change is spent on structure rather than colour. The one bold element is the
+finder, because the offers really do map onto how much time a student has before the
+ПК. Numbered markers stay only where the content is a sequence: the sign-up steps and
+the express lessons.
+
+**Checked:**
+- axe (WCAG 2.2 A and AA, best practices) on all nine pages, light and dark, at 390
+  and 1440 px: no violations;
+- no horizontal overflow from 320 to 1440 px;
+- no console errors or CSP reports under `wrangler pages dev`;
+- the HTML passes html-validate;
+- screenshots at 390 and 1440 px, light and dark.

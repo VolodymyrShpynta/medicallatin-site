@@ -54,9 +54,37 @@ label (see "If the form ever moves onto the site").
 - **Updated 9 Dec 2026:** «Що вас цікавить?» / "What are you interested in?" gained
   the exam preparation and the two VIVA LATINA courses. Checked signed out: every
   question's options match the script.
-- **On the site:** the 30 form buttons (15 per language) link to these forms. A
-  changed form keeps its address, so the site only needs editing if a form is replaced
-  by a new one.
+- **On the site:** 33 links per language open these forms (since 30 Dec 2026). 23 of
+  them tick a course, and sometimes a format, as the form opens (see "Prefilled links"
+  below). A changed form keeps its address, so the site needs editing only if a form is
+  replaced by a new one, or if an option the links tick is renamed.
+
+## Prefilled links
+
+Each course's booking button opens the form with that course ticked in «Що вас
+цікавить?» / "What are you interested in?" (and for one-to-one lessons and the express
+formats, «Який формат вам зручніший?» / "Which format suits you?"). Google Forms does
+this when the link carries `&usp=pp_url&entry.<question ID>=<option text>`. The
+question IDs come from each form's public page:
+
+| Form | Course question | Format question |
+|---|---|---|
+| UA | `entry.1867952222` | `entry.978172498` |
+| EN | `entry.1585744576` | `entry.931536650` |
+
+- **The option text must match the form exactly,** quotes and dashes included,
+  percent-encoded in the link (and with `&` written `&amp;` in the HTML). A link
+  whose text no longer matches still opens the form, but ticks nothing.
+- **They live in:** the buttons on the home pages (finder and course cards), the
+  courses pages (each course's box, the express formats and the section ends), the
+  About and Materials pages (the trial lesson), and the calculator's data on both
+  courses pages (`"form"` in the `calc__data` block: the question IDs and the option
+  texts its button uses).
+- **When an option is renamed** with `updateChoices`, update its text in those places:
+  find them with `grep -rn "entry.1867952222\|entry.1585744576" site` and
+  `grep -rn '"form"' site`. A new course needs its own links too.
+- Checked on 30 Dec 2026 in a signed-out browser: the links tick the course and the
+  format in both forms.
 
 ## Change the options of the live forms
 
@@ -70,6 +98,8 @@ When a course is added or renamed, change the options in the script and run
    `/forms/d/` and `/edit`. They aren't kept in this repo.
 4. **Save**, choose `updateChoices` and click **Run**. The log says "options updated"
    for each form.
+5. On the site, update the links that tick a renamed option, and add links for a new
+   course ("Prefilled links" above). Question IDs don't change when options do.
 
 It rewrites the options of every checkbox and multiple-choice question to match the
 script, so a change made by hand in a form is lost unless it's in the script too.
