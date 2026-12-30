@@ -6,6 +6,14 @@
   const en = document.documentElement.lang === "en";
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Time-limited notes (a discount) carry data-until="YYYY-MM-DD" and disappear after
+  // that day, by the visitor's clock. Remove them from the HTML once the date has passed.
+  const now = new Date();
+  document.querySelectorAll("[data-until]").forEach((el) => {
+    const [y, m, d] = el.dataset.until.split("-").map(Number);
+    if (now >= new Date(y, m - 1, d + 1)) el.hidden = true;
+  });
+
   // Phone menu: a ☰ button that opens the navigation as a drawer.
   const header = document.querySelector(".site-header");
   const nav = header?.querySelector(".nav");

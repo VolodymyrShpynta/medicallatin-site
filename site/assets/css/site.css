@@ -1522,6 +1522,34 @@ strong { font-weight: 600; }
   background: currentColor;
 }
 
+/* A time-limited offer (a discount), in the course's colours. It carries
+   data-until="YYYY-MM-DD"; ui.js hides it after that day. */
+.promo {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.625rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.5rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--accent, var(--bronze));
+  border-radius: var(--radius);
+  color: var(--course-ink, var(--bronze-text));
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.promo strong {
+  flex: none;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.promo[hidden] { display: none; }
+
 /* Express course: programme in three blocks of two lessons */
 .days {
   display: grid;

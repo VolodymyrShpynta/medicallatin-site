@@ -33,7 +33,7 @@ To check the site exactly as Cloudflare will serve it, with `site/_headers` and 
 | `site/en/…` | English pages, same structure (`en/materials/`), prices in US dollars. The English materials page has the same tables translated into English; only the exercises and PDFs it links to are in Ukrainian. |
 | `site/assets/css/site.css` | All styles; colour tokens for the light theme, the dark theme and each course (tint, accent, ink, icon) are at the top. The look follows Halyna's express-course landing ([design plan §16](docs/design-plan.md#16-redesign-in-the-landings-style-28-nov-2026)); motion and interactivity are at the end ([§17](docs/design-plan.md#17-course-colours-and-interactivity-28-nov-2026)). |
 | `site/assets/js/term.js` | The hero's «Розібрати інший термін» switcher. |
-| `site/assets/js/ui.js` | Every page: the phone menu drawer, the hero figures counting up, the dots under the swipeable reviews and the viewer for the review screenshots (previous / next, zoom). A link's `data-caption` names it in the viewer. |
+| `site/assets/js/ui.js` | Every page: hiding discount notes after their last day, the phone menu drawer, the hero figures counting up, the dots under the swipeable reviews and the viewer for the review screenshots (previous / next, zoom). A link's `data-caption` names it in the viewer. |
 | `site/assets/js/courses.js` | Courses pages: the express programme as tabs, the Basis / Medium / Maxi switch, the page index following the course being read, and the price calculator. |
 | `site/assets/js/express.js` | On the courses pages: the express course's 3-question quiz and the ready-message helper for Direct. Without JavaScript the quiz answers stay readable and the helper is hidden. |
 | `site/assets/js/theme.js` | The light/dark switch in the header. The site opens light for everyone; dark only when chosen. Loaded in `<head>` without `defer`, so a saved choice applies before the page paints. |
@@ -67,6 +67,12 @@ in all eight pages. When you change one, change it everywhere.
 - **Prices on request:** the exam preparation and both VIVA LATINA courses show «за
   запитом» / "on request" until Halyna sets prices. VIVA LATINA's LATINUM course
   starts on 19.04.2027 (both courses pages).
+- **Time-limited offers:** a discount is a `class="promo"` note with
+  `data-until="YYYY-MM-DD"`, its last day. `ui.js` hides it from the next day, by the
+  visitor's clock; without JavaScript it stays, so delete it from the HTML once the
+  date has passed (`grep -rn "data-until" site`). Now: 10 % off one-to-one lessons
+  for students until 10 January 2027, on the one-to-one card of both home pages and
+  in the one-to-one section of both courses pages.
 - **Free materials** (`materialy/index.html`) and its English twin
   (`en/materials/index.html`) have the same tables, the English one translated: when
   a table or link changes in one, change the other, keeping the Latin identical. New
@@ -113,6 +119,7 @@ Email Routing; setup and the mail DNS records (MX, SPF, DKIM, DMARC) are in
 [step 9 of the guide](docs/deployment.md#9-set-up-infomedicallatincom).
 
 Still to do on the live site:
+- after 10 January 2027, delete the four discount notes (`grep -rn "data-until" site`);
 - have Halyna confirm the stress marks and part meanings of the six hero terms
   (*endocarditis*, *tachycardia*, *bradykinesia*, *chlorodontia*, *xanthodermia*,
   *hysterectomia*).

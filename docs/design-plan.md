@@ -818,3 +818,25 @@ caption from the link's `data-caption`.
 - «діагностичне заняття» links to the trial lesson, which includes the level test;
 - her Canva presentation link opens the design for editing by anyone with it. It
   isn't used on the site, but she may want to share it as view-only.
+
+## 19. New-year discount and the Scholar link on the home page (30 Dec 2026)
+
+Halyna asked for «знижка до 10.01 на індивідуальний формат». Volodymyr confirmed it is
+10 %, for students only, on both language versions, and that it should disappear by
+itself after the date.
+
+- **The note:** «−10 % для студентів до 10 січня» / "10% off for students until 10
+  January" on the one-to-one card of both home pages, and a fuller line at the top of
+  the one-to-one section of both courses pages. It is a small box in the one-to-one
+  lessons' colours: a white (dark: surface) fill, the course accent as border, course
+  ink for the text, the figure in Cormorant. The figure stays on the left and only the
+  text wraps on narrow cards. The listed prices don't change: the discount isn't
+  worked into them.
+- **Expiry:** `data-until="2027-01-10"`; `ui.js` hides the note from 11 January by the
+  visitor's clock (tested with a fixed clock: shown at 10 January 23:59, gone at
+  11 January 00:00). Without JavaScript it stays, so it must also be deleted from the
+  HTML (README, "Time-limited offers").
+- **Scholar:** besides the About pages, the home page's «Хто я» / "About me" paragraph
+  now links her Google Scholar profile, right after the dissertation, monograph and
+  workbooks. The link has no `hl` parameter, so Google uses the visitor's language
+  (`hl=ua` in her message isn't a language code; Ukrainian is `uk`).
