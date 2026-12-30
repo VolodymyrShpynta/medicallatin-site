@@ -1537,6 +1537,14 @@ strong { font-weight: 600; }
   text-decoration: none;
 }
 .toc a:hover { color: var(--bronze-text); text-decoration: underline; }
+.toc__price {
+  flex: none;
+  margin-left: auto;
+  padding-left: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
 .toc li {
   display: flex;
   align-items: center;
@@ -1564,6 +1572,24 @@ strong { font-weight: 600; }
   color: var(--muted);
   font-size: 0.875rem;
   font-weight: 600;
+}
+/* the narrow sidebar on wide screens: each price under its course's name */
+@media (min-width: 64em) {
+  .toc li {
+    display: grid;
+    grid-template-columns: 1.125rem minmax(0, 1fr);
+    column-gap: 0.625rem;
+    padding-block: 0.125rem;
+  }
+  .toc li::before { grid-row: 1 / span 2; align-self: start; margin-top: 0.5rem; }
+  .toc a { padding-block: 0.2rem 0; }
+  .toc li:not(:has(.toc__price)) a { padding-block: 0.3rem; }
+  .toc__price {
+    grid-column: 2;
+    margin: 0 0 0.3rem;
+    padding: 0;
+    line-height: 1.3;
+  }
 }
 @media (min-width: 64em) {
   .with-toc {
@@ -1647,6 +1673,43 @@ strong { font-weight: 600; }
   color: var(--bronze-text);
   font-family: var(--serif);
   font-weight: 700;
+}
+
+/* The first thing in each course: its price, its next start and the buttons, on the
+   parchment inside the white card */
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  max-width: 52rem;
+  padding: 1.25rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.buy__price {
+  margin-right: auto;
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.buy__price span {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.buy .cta-row { flex-basis: 100%; }
+@media (max-width: 29.99em) {
+  .buy .btn { width: 100%; }
+}
+@media (min-width: 40em) {
+  .buy { padding: 1.5rem 1.75rem; }
 }
 
 /* next start: the landing's sage status pill */
@@ -1862,6 +1925,11 @@ strong { font-weight: 600; }
   color: var(--bronze);
   font-weight: 700;
 }
+.plan > .plan__book {
+  margin-top: auto;
+  width: 100%;
+}
+.plan .list { margin-bottom: 1.5rem; }
 @media (min-width: 40em) {
   .plan { padding: 2rem; }
 }
@@ -1947,7 +2015,8 @@ strong { font-weight: 600; }
   font-weight: 600;
 }
 
-/* Express course: compose a message for Direct */
+/* Calculator fields (the class names come from the express course's former Direct
+   message composer) */
 .dm {
   max-width: 44rem;
   padding: 1.5rem;
@@ -1955,7 +2024,6 @@ strong { font-weight: 600; }
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
 }
-.dm[hidden] { display: none; }
 .dm > * + * { margin-top: 1rem; }
 .dm__fields { display: grid; gap: 1rem; }
 @media (min-width: 40em) {
@@ -1969,8 +2037,7 @@ strong { font-weight: 600; }
   font-weight: 600;
 }
 .dm input,
-.dm select,
-.dm textarea {
+.dm select {
   width: 100%;
   min-height: 3rem;
   padding: 0.75rem 1rem;
@@ -1982,9 +2049,7 @@ strong { font-weight: 600; }
   font-size: 0.9375rem;
 }
 .dm input:focus,
-.dm select:focus,
-.dm textarea:focus { border-color: var(--bronze); }
-.dm textarea { resize: vertical; field-sizing: content; }
+.dm select:focus { border-color: var(--bronze); }
 
 /* Selects draw their own chevron, so it sits as far from the edge as the text does */
 .dm__select { position: relative; display: block; }
@@ -2033,8 +2098,6 @@ strong { font-weight: 600; }
   .dm option:checked { font-weight: 600; }
   .dm option::checkmark { color: var(--bronze); }
 }
-.dm .cta-row { align-items: center; }
-.dm__status { color: var(--muted); font-size: 0.875rem; }
 
 /* Main-course ladder: Basis, Medium and Maxi each include the previous level */
 

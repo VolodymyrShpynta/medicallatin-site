@@ -1,5 +1,4 @@
-// Express course: the 3-question quiz and the ready-made Direct message.
-// Without JavaScript the quiz answers stay in <details>, and the message composer stays hidden.
+// Express course: the 3-question quiz. Without JavaScript the answers stay in <details>.
 (() => {
   const en = document.documentElement.lang === "en";
   const t = en
@@ -7,23 +6,11 @@
         right: "Correct!",
         wrong: "Not quite.",
         score: (n, total) => `Correct answers: ${n} of ${total}.`,
-        copied: "Copied. Now open Direct and paste it.",
-        manual: "Selected: press Ctrl+C (or Copy) to copy it.",
-        message: ({ name, stream, format, nick }) =>
-          `${name ? `Hi! My name is ${name}.` : "Hi!"} I’d like to join the express course in medical Latin` +
-          `${stream ? `, the group starting ${stream}` : ""}, format: ${format}.` +
-          `${nick ? ` My handle: ${nick}.` : ""}`,
       }
     : {
         right: "Правильно!",
         wrong: "Не зовсім.",
         score: (n, total) => `Правильних відповідей: ${n} з ${total}.`,
-        copied: "Скопійовано. Тепер відкрийте Direct і вставте повідомлення.",
-        manual: "Текст виділено: натисніть Ctrl+C (або «Копіювати»).",
-        message: ({ name, stream, format, nick }) =>
-          `${name ? `Привіт! Мене звати ${name}.` : "Привіт!"} Хочу записатися на експрес-курс з медичної латини` +
-          `${stream ? `, потік ${stream}` : ""}, формат: ${format}.` +
-          `${nick ? ` Мій нік: ${nick}.` : ""}`,
       };
 
   // Quiz: each option becomes a button; choosing one marks the answer and opens the explanation.
@@ -70,37 +57,5 @@
         });
       });
     });
-  }
-
-  // Direct message: Instagram can't pre-fill a message, so the visitor copies it and pastes it in.
-  const dm = document.querySelector(".dm:not(.calc__form)");
-  if (dm) {
-    const field = (name) => dm.querySelector(`[data-dm="${name}"]`);
-    const text = field("text");
-    const status = dm.querySelector(".dm__status");
-    const update = () => {
-      text.value = t.message({
-        name: field("name").value.trim(),
-        stream: field("stream").value,
-        format: field("format").value,
-        nick: field("nick").value.trim(),
-      });
-      status.textContent = "";
-    };
-
-    dm.addEventListener("input", update);
-    dm.addEventListener("change", update);
-    field("copy").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(text.value);
-        status.textContent = t.copied;
-      } catch {
-        text.select();
-        status.textContent = t.manual;
-      }
-    });
-
-    update();
-    dm.hidden = false;
   }
 })();

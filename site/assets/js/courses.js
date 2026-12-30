@@ -153,7 +153,9 @@
   }
 
   // Price calculator: the prices are in the page's JSON block (.calc__data), the same
-  // prices as the tables above. Fields appear only when they apply ("when").
+  // prices as the tables above. Fields appear only when they apply ("when"). Its button
+  // opens the booking form with the chosen course (and format) ticked, using the form's
+  // field IDs and option texts from the same block ("form").
   const calc = document.querySelector(".calc");
   const raw = calc?.querySelector(".calc__data");
   const app = calc?.querySelector(".calc__app");
@@ -162,6 +164,22 @@
     const values = { course: data.courses[0].id };
     const course = () => data.courses.find((c) => c.id === values.course);
     const visible = (f) => !f.when || Object.entries(f.when).every(([k, ok]) => ok.includes(values[k]));
+    const bookLink = calc.querySelector(".calc__book");
+    const formBase = bookLink?.getAttribute("href");
+    const book = () => {
+      const links = data.form;
+      if (!bookLink || !links) return;
+      const picked = values.course === "individual" && values.who === "entry" ? "entrance" : values.course;
+      // a format chosen for another course stays in `values`; use only this course's own
+      const ownFormat = course().fields.some((f) => f.id === "format" && visible(f));
+      const format = values.course === "individual" ? "solo" : ownFormat ? values.format : null;
+      const query = [[links.course, links.courses[picked]], [links.format, links.formats[format]]]
+        .filter(([, text]) => text)
+        .map(([entry, text]) => `&${entry}=${encodeURIComponent(text)}`)
+        .join("");
+      bookLink.href = `${formBase}&usp=pp_url${query}`;
+    };
+    if (bookLink?.dataset.label) bookLink.textContent = bookLink.dataset.label;
 
     const form = document.createElement("div");
     form.className = "dm calc__form";
@@ -208,6 +226,7 @@
       const entry = c.prices[key];
       const [what, price, per, note] = out.children;
       what.textContent = [c.name, ...shown.map((f) => f.options.find(([v]) => v === values[f.id])[1])].join(" · ");
+      book();
       if (!entry) {
         price.textContent = "—";
         per.textContent = "";
