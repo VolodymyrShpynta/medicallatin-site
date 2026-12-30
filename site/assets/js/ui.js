@@ -1,7 +1,7 @@
-// Small enhancements on every page: the phone menu, the hero figures counting up,
-// the dots under the swipeable reviews and a viewer for the review screenshots.
-// Without JavaScript the menu stays open as a plain row of links, the figures show
-// their final values, the reviews are a list and the screenshots open as images.
+// Small enhancements on every page: the phone menu, the dots under the swipeable
+// reviews and a viewer for the review screenshots. Without JavaScript the menu stays
+// open as a plain row of links, the reviews are a list and the screenshots open as
+// images.
 (() => {
   const en = document.documentElement.lang === "en";
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,43 +45,6 @@
       }
     });
     document.addEventListener("click", (e) => { if (!header.contains(e.target)) set(false); });
-  }
-
-  // Hero figures count up the first time they come into view (17 років, 80 %).
-  // Screen readers get the final text; the moving number is hidden from them.
-  const figures = Array.from(document.querySelectorAll(".metrics dd")).filter((dd) => {
-    const m = dd.textContent.match(/\d+/);
-    return m && Number(m[0]) < 1000 && !dd.textContent.includes("/");
-  });
-  if (figures.length && !calm && "IntersectionObserver" in window) {
-    const runs = figures.map((dd) => {
-      const text = dd.textContent;
-      const target = Number(text.match(/\d+/)[0]);
-      const shown = document.createElement("span");
-      shown.setAttribute("aria-hidden", "true");
-      const spoken = document.createElement("span");
-      spoken.className = "visually-hidden";
-      spoken.textContent = text;
-      dd.replaceChildren(shown, spoken);
-      const paint = (n) => { shown.textContent = text.replace(/\d+/, String(n)); };
-      paint(0);
-      return () => {
-        const start = performance.now();
-        const step = (now) => {
-          const t = Math.min(1, (now - start) / 1200);
-          paint(Math.round(target * (1 - Math.pow(1 - t, 3))));
-          if (t < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      };
-    });
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        runs.forEach((run) => run());
-        io.disconnect();
-      }
-    }, { threshold: 0.5 });
-    io.observe(figures[0].closest(".metrics"));
   }
 
   // Reviews: dots that follow the swipeable row on phones; tapping one scrolls to it.

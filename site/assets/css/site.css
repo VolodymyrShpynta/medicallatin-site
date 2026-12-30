@@ -269,41 +269,6 @@ strong { font-weight: 600; }
 .prose { max-width: var(--measure); }
 .prose > * + * { margin-top: 1rem; }
 
-/* pill labels: sage for status, parchment for tags */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: fit-content;
-  padding: 0.375rem 0.875rem;
-  border: 1px solid color-mix(in srgb, var(--sage-ink) 18%, transparent);
-  border-radius: 999px;
-  background: var(--sage);
-  color: var(--sage-ink);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
-.pill--dot::before {
-  content: "";
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-.pill--tag {
-  border-color: var(--line);
-  background: var(--bg);
-  color: var(--bronze-text);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-@media (min-width: 40em) {
-  .pill { font-size: 0.875rem; }
-  .pill--tag { font-size: 0.75rem; }
-}
-
 /* Header: sticky glass bar, as on the landing */
 
 .site-header {
@@ -528,7 +493,6 @@ strong { font-weight: 600; }
 
 /* Decorations: SVG masks filled with a theme colour, so they follow light and dark.
    Text never sits on them. */
-.hero::before,
 .site-footer::before,
 .page-head--library::before {
   content: "";
@@ -541,115 +505,200 @@ strong { font-weight: 600; }
   pointer-events: none;
 }
 
-/* Hero: the landing's layout (text with metrics, a white card beside it), with the
-   dissected term in the card and the landing's sprig line art behind it */
+/* Hero: what is taught, to whom and by whom on the left; on the right the finder,
+   which turns the visitor's situation into one offer with its price and a button. */
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding-block: 2.5rem 4rem;
-}
-.hero::before {
-  top: 1.5rem;
-  right: -3rem;
-  width: 16rem;
-  aspect-ratio: 1;
-  background: var(--bronze);
-  opacity: 0.18;
-  -webkit-mask-image: url("../img/deco/sprig.svg");
-  mask-image: url("../img/deco/sprig.svg");
-}
-@media (min-width: 40em) {
-  .hero::before { right: 1.5rem; width: 24rem; }
-}
-
+.hero { padding-block: 2.5rem 4rem; }
 .hero__inner {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.25rem;
 }
-.hero__text > * + * { margin-top: 1.5rem; }
-.hero__text h1 { line-height: 1.08; }
-@media (max-width: 39.99em) {
-  .hero__text .cta-row { flex-direction: column; }
-}
+.hero__inner h1 { line-height: 1.08; }
+.finder { margin-block: 0.75rem; }
 
-.metrics {
+.hero__cred {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
   gap: 1rem;
-  margin: 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-.metrics div { display: flex; flex-direction: column; }
-.metrics dt {
-  order: 2;
+  max-width: 40rem;
   color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
-.metrics dd {
-  order: 1;
-  font-family: var(--serif);
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: lining-nums tabular-nums;
+.hero__cred strong { color: var(--ink); }
+.hero__face {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
 }
-.metrics div:nth-child(even) dd { color: var(--bronze); }
-@media (min-width: 40em) {
-  .metrics { grid-template-columns: repeat(4, 1fr); }
-  .metrics dd { font-size: 2rem; }
-  .metrics dt { font-size: 0.875rem; }
+.hero__proof { font-size: 0.9375rem; }
+
+/* Wide screens: the text on the left, the finder beside it from the top */
+@media (min-width: 64em) {
+  .hero { padding-block: 4rem 5rem; }
+  .hero__inner {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    gap: 1.5rem 4rem;
+  }
+  .hero__inner > :not(.finder) { grid-column: 1; }
+  .hero__inner h1 { margin-top: 1.5rem; }
+  .finder {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin-block: 0;
+  }
+  .hero__cred {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .hero__face { width: 4rem; height: 4rem; }
 }
 
-.hero__card {
-  container-type: inline-size;
-  padding: 1.5rem;
+/* Finder: native radio buttons drawn as chips. With :has() only the chosen offer
+   shows; without it every offer is listed and the chips are hidden. */
+.finder {
+  padding: 1.5rem 1.25rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
 }
-.hero__card-head {
+.finder__title { font-size: 1.75rem; }
+.finder__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.chip {
+  position: relative;
+  display: inline-flex;
+}
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.chip:hover span { border-color: var(--bronze); }
+.chip input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.chip input:focus-visible + span {
+  outline: 3px solid var(--bronze);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  .chip input:checked + span { outline: 3px solid CanvasText; }
+}
+
+.finder__picks { margin-top: 1.25rem; }
+.pick {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.pick + .pick { margin-top: 1.5rem; }
+.pick > * + * { margin-top: 0.75rem; }
+.pick h3 { font-size: 1.625rem; }
+.pick > p:not([class]) { color: var(--muted); }
+.pick__facts { font-size: 0.9375rem; }
+.pick__facts div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 0.375rem;
+}
+.pick__facts div + div { border-top: 1px solid var(--line); }
+.pick__facts dt { color: var(--muted); }
+.pick__price {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.pick__price strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.pick__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.25rem;
+}
+.pick__more { font-weight: 500; }
+@media (max-width: 29.99em) {
+  .pick__actions .btn { width: 100%; }
+}
+@media (min-width: 40em) {
+  .finder { padding: 2rem; }
+}
+
+@supports selector(:has(*)) {
+  .pick {
+    display: none;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .finder:has(#sit-soon:checked) #pick-soon,
+  .finder:has(#sit-months:checked) #pick-months,
+  .finder:has(#sit-term:checked) #pick-term,
+  .finder:has(#sit-school:checked) #pick-school,
+  .finder:has(#sit-start:checked) #pick-start { display: block; }
+  .finder__picks {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+}
+@supports not selector(:has(*)) {
+  .finder__choices { display: none; }
+}
+
+/* The dissected term, in a white card in "How lessons work". The card is the size
+   container its letters scale with. */
+.term-card {
+  container-type: inline-size;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.term-card__title {
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
-}
-.hero__card-title {
   color: var(--muted);
   font-size: 0.875rem;
   font-weight: 600;
 }
-.hero__cred {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-}
-.hero__cred strong { color: var(--ink); }
 @media (min-width: 40em) {
-  .hero__card { padding: 2rem; }
+  .term-card { padding: 2rem; }
 }
-
-@media (min-width: 64em) {
-  .hero { padding-block: 4rem 6rem; }
-  .hero__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 3rem;
-  }
-}
-
-/* The dissected term */
 
 .term {
   --size: clamp(2.5rem, 15.5cqi, 5.25rem);
@@ -892,9 +941,21 @@ strong { font-weight: 600; }
   .method { grid-template-columns: repeat(3, 1fr); }
 }
 
+.method-demo {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+@media (min-width: 64em) {
+  .method-demo {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.5rem;
+  }
+}
+
 .method-figure {
   max-width: 30rem;
-  margin: 2rem auto 0;
   padding: 0.75rem;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -909,8 +970,8 @@ strong { font-weight: 600; }
   text-align: center;
 }
 
-/* Offers overview: a card per course in its own tint, with its icon and colour cap.
-   The whole card is the link (the name's ::after stretches over it). */
+/* Offers: the three courses that sell most as cards (price first, button at the
+   foot), the trial lesson as one espresso band, the other courses as a list. */
 
 .offers {
   display: grid;
@@ -919,68 +980,95 @@ strong { font-weight: 600; }
   padding: 0;
   list-style: none;
 }
-@media (min-width: 40em) {
-  .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (min-width: 64em) {
   .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
-.offers li {
+.offer {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
   padding: 1.75rem 1.5rem 1.5rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
 }
-.offers__name {
-  display: block;
+.offer__name {
   padding-right: 3.5rem;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.625rem;
-  font-weight: 700;
+  font-size: 1.75rem;
   line-height: 1.15;
+}
+.offer__name a {
+  color: var(--ink);
   text-decoration: none;
 }
-.offers__name::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: var(--radius-lg);
+.offer__name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
 }
-.offers__name:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--bronze); }
-.offers__name:focus-visible { outline: none; }
-.offers__name:focus-visible::after { outline: 3px solid var(--bronze); outline-offset: 3px; }
-.offers__desc {
-  color: var(--muted);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-.offers__price {
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-  color: var(--ink);
+.offer__lede { color: var(--muted); }
+.offer__price {
   font-family: var(--serif);
-  font-size: 1.75rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
+}
+.offer__unit {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.offer__facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+.offer__facts li {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.offer__facts li::before {
+  content: "✓";
+  position: absolute;
+  top: 0.5rem;
+  left: 0.125rem;
+  color: var(--bronze);
+  font-weight: 700;
+}
+.offer__note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.offer__deadline {
+  color: var(--warn);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.offer > .btn {
+  width: 100%;
+  margin-top: auto;
+}
+.offer > :nth-last-child(2) { margin-bottom: 0.5rem; }
+@media (min-width: 40em) {
+  .offer { padding: 2rem 1.75rem 1.75rem; }
 }
 
 /* Course emblem: a white circle (::before) with the course's line icon (::after) */
-.offers li[data-course]::before,
-.offers li[data-course]::after,
+.offer[data-course]::before,
+.offer[data-course]::after,
 .course[data-course]::before,
 .course[data-course]::after {
   content: "";
   position: absolute;
   pointer-events: none;
 }
-.offers li[data-course]::before,
+.offer[data-course]::before,
 .course[data-course]::before {
   top: 1.5rem;
   right: 1.25rem;
@@ -990,7 +1078,7 @@ strong { font-weight: 600; }
   border-radius: 50%;
   background: var(--surface);
 }
-.offers li[data-course]::after,
+.offer[data-course]::after,
 .course[data-course]::after {
   top: calc(1.5rem + 0.6875rem);
   right: calc(1.25rem + 0.6875rem);
@@ -1001,9 +1089,105 @@ strong { font-weight: 600; }
   mask: var(--icon) center / contain no-repeat;
 }
 
+/* The trial lesson: the page's one espresso band, for anyone still undecided */
+.trial-offer {
+  display: grid;
+  gap: 1rem 2rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding: 1.75rem 1.5rem;
+  background: var(--invert-bg);
+  border-radius: var(--radius-lg);
+  color: var(--invert-ink);
+}
+.trial-offer h3 { font-size: 1.75rem; }
+.trial-offer__text p {
+  margin-top: 0.5rem;
+  color: var(--invert-muted);
+}
+.trial-offer__price {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.trial-offer .btn--primary {
+  background: var(--bronze);
+  color: var(--on-bronze);
+}
+.trial-offer .btn--primary:hover {
+  background: var(--bronze-deep);
+  color: var(--on-bronze);
+}
+.trial-offer :focus-visible { outline-color: var(--invert-ink); }
+@media (min-width: 64em) {
+  .trial-offer {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    padding: 2rem 2.5rem;
+  }
+}
+
+.more-offers__title {
+  margin-top: 3rem;
+  font-size: 1.625rem;
+}
+.more-offers {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.more-offers li {
+  display: grid;
+  grid-template-columns: 1.375rem minmax(0, 1fr);
+  gap: 0.25rem 0.875rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.more-offers li::before {
+  content: "";
+  grid-row: span 3;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.2rem;
+  background: var(--bronze-text);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.more-offers__name {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.more-offers__name:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+}
+.more-offers__desc {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.more-offers__price { font-weight: 600; }
+@media (min-width: 48em) {
+  .more-offers li {
+    grid-template-columns: 1.375rem minmax(0, 17rem) minmax(0, 1fr) 8rem;
+    align-items: baseline;
+    gap: 1.5rem;
+  }
+  .more-offers li::before {
+    grid-row: auto;
+    align-self: start;
+  }
+  .more-offers__price { text-align: right; }
+}
+
 .more-link {
-  display: table;
-  margin: 2rem auto 0;
+  display: inline-block;
+  margin-top: 2rem;
   padding: 0.75rem 1.5rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1111,26 +1295,26 @@ strong { font-weight: 600; }
   font-size: 0.875rem;
 }
 
-/* the landing's dark espresso card */
+/* Halyna's advice under the cases: a note with a bronze rule; the espresso band is
+   kept for the trial lesson */
 .case-advice {
   max-width: 52rem;
-  margin: 2rem auto 0;
-  padding: 1.75rem;
-  background: var(--invert-bg);
-  border-radius: var(--radius-lg);
-  color: var(--invert-ink);
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bronze);
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 .case-advice > * + * { margin-top: 0.75rem; }
-.case-advice strong { color: #fff; font-family: var(--serif); font-size: 1.375rem; }
-:root[data-theme="dark"] .case-advice strong { color: var(--bronze-deep); }
+.case-advice strong { font-family: var(--serif); font-size: 1.375rem; }
 @media (min-width: 40em) {
-  .case-advice { padding: 2.25rem; }
+  .case-advice { padding: 1.75rem 2.25rem; }
 }
 
 .quotes-title {
   margin-top: 4rem;
   margin-bottom: 1.5rem;
-  text-align: center;
 }
 
 .quotes {
@@ -1189,6 +1373,7 @@ strong { font-weight: 600; }
 }
 @media (min-width: 64em) {
   .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem; }
+  .split--signup { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 
 .steps {

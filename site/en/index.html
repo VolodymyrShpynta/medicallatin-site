@@ -54,197 +54,154 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero__inner">
-        <div class="hero__text">
-          <p class="pill pill--dot pill--live">New group starts on 11 January 2027</p>
-          <h1 id="hero-title">Medical Latin through logic, not cramming</h1>
-          <p class="lede">I’ll show you what every term is made of, so you understand what you’re learning and why.</p>
-          <div class="cta-row">
-            <a class="btn btn--primary" href="https://ig.me/m/lingualatina_halyna">Message me in Direct</a>
-            <a class="btn btn--secondary" href="/en/courses/">Courses and prices</a>
+        <h1 id="hero-title">Medical Latin through logic, not cramming</h1>
+        <p class="lede">Online lessons in English for students of medical, dental and pharmacy faculties: a main course, an express course before your final module test, and one-to-one lessons.</p>
+        <div class="finder">
+          <h2 class="finder__title" id="finder-title">What’s your situation?</h2>
+          <div class="finder__choices" role="radiogroup" aria-labelledby="finder-title">
+            <label class="chip"><input type="radio" name="situation" id="sit-soon" checked><span>My final test is soon</span></label>
+            <label class="chip"><input type="radio" name="situation" id="sit-months"><span>1–⁠2 months until my test</span></label>
+            <label class="chip"><input type="radio" name="situation" id="sit-term"><span>I want to understand it this semester</span></label>
+            <label class="chip"><input type="radio" name="situation" id="sit-school"><span>I’m still at school</span></label>
+            <label class="chip"><input type="radio" name="situation" id="sit-start"><span>I don’t know where to start</span></label>
           </div>
-          <dl class="metrics">
-            <div><dt>teaching at Bogomolets University</dt><dd>17 years</dd></div>
-            <div><dt>examiner</dt><dd>since 2011</dd></div>
-            <div><dt>practice in lessons</dt><dd>80%</dd></div>
-            <div><dt>support on Telegram</dt><dd>24/6</dd></div>
-          </dl>
+          <div class="finder__picks" aria-live="polite">
+            <article class="pick" id="pick-soon" data-course="express" aria-labelledby="pick-soon-title">
+              <h3 id="pick-soon-title">Express course: 6&nbsp;days before your final module test</h3>
+              <p>Revision and structure: grammar, prescriptions, clinical terminology and a mock final test.</p>
+              <dl class="pick__facts">
+                <div><dt>Starts</dt><dd>8 February, 22 February or 9 March 2027</dd></div>
+                <div><dt>Format</dt><dd>Mini-group of 4 or more, or one-to-one</dd></div>
+              </dl>
+              <p class="pick__price"><strong>$56</strong><span>in a mini-group if you book by 30 January; one-to-one $150</span></p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=Express%20course%3A%206%20days%20before%20your%20final%20module%20test">Sign up for the express course</a>
+                <a class="pick__more" href="/en/courses/#express">Programme and prices</a>
+              </div>
+            </article>
+            <article class="pick" id="pick-months" data-course="main" aria-labelledby="pick-months-title">
+              <h3 id="pick-months-title">Main course “Medical Latin” in 2&nbsp;months</h3>
+              <p>Grammar, prescriptions and clinical terminology: 8, 12 or 16&nbsp;lessons.</p>
+              <dl class="pick__facts">
+                <div><dt>Starts</dt><dd>11 January 2027, mini-group</dd></div>
+                <div><dt>Format</dt><dd>Mini-group of 3–⁠5, or one-to-one</dd></div>
+              </dl>
+              <p class="pick__price"><strong>from $110</strong><span>in a mini-group; one-to-one from $200</span></p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=Main%20course%20%E2%80%9CMedical%20Latin%E2%80%9D%20in%202%20months">Sign up for the main course</a>
+                <a class="pick__more" href="/en/courses/#main-course">Programme and prices</a>
+              </div>
+            </article>
+            <article class="pick" id="pick-term" data-course="individual" aria-labelledby="pick-term-title">
+              <h3 id="pick-term-title">One-to-one lessons</h3>
+              <p>At your pace, on your topics and gaps. Lessons of 55–⁠60&nbsp;min.</p>
+              <dl class="pick__facts">
+                <div><dt>Packages</dt><dd>5, 10 or 16&nbsp;lessons</dd></div>
+                <div><dt>Payment</dt><dd>In advance, for at least 3&nbsp;lessons</dd></div>
+              </dl>
+              <p class="pick__price"><strong>from $25</strong><span>a lesson</span></p>
+              <p class="promo" data-until="2027-01-10"><strong>10% off</strong> for students until 10&nbsp;January</p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=One-to-one%20lessons%20(single%20or%20a%20package)&amp;entry.931536650=One-to-one">Sign up for one-to-one lessons</a>
+                <a class="pick__more" href="/en/courses/#one-to-one">Programme and prices</a>
+              </div>
+            </article>
+            <article class="pick" id="pick-school" data-course="individual" aria-labelledby="pick-school-title">
+              <h3 id="pick-school-title">Lessons for schoolchildren</h3>
+              <p>One-to-one, 55–⁠60&nbsp;min. Specialised preparation for university entrance: on request.</p>
+              <dl class="pick__facts">
+                <div><dt>Packages</dt><dd>5 lessons $85, 8 lessons $133, 10 lessons $168</dd></div>
+              </dl>
+              <p class="pick__price"><strong>$18</strong><span>a lesson</span></p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=One-to-one%20lessons%20(single%20or%20a%20package)&amp;entry.931536650=One-to-one">Sign up for lessons</a>
+                <a class="pick__more" href="/en/courses/#one-to-one">Programme and prices</a>
+              </div>
+            </article>
+            <article class="pick" id="pick-start" data-course="trial" aria-labelledby="pick-start-title">
+              <h3 id="pick-start-title">Trial lesson with a level test</h3>
+              <p>We get to know each other, work through tasks from every key topic and see what can be fixed, and how soon.</p>
+              <dl class="pick__facts">
+                <div><dt>Length</dt><dd>50–⁠55&nbsp;min</dd></div>
+              </dl>
+              <p class="pick__price"><strong>$15</strong></p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=Trial%20lesson%20with%20a%20level%20test">Sign up for a trial lesson</a>
+                <a class="pick__more" href="/en/courses/#trial">Programme and prices</a>
+              </div>
+            </article>
+          </div>
         </div>
-
-        <div class="hero__card">
-          <div class="hero__card-head"><span class="hero__card-title">A term, taken apart</span><span class="pill pill--tag">Logic &gt; cramming</span></div>
-          <figure class="term is-animating" aria-labelledby="term-caption">
-            <figcaption id="term-caption" class="visually-hidden">Example: a medical term taken apart</figcaption>
-            <div class="term__body" aria-live="polite">
-              <ol class="term__parts" aria-label="Parts of the term endocarditis">
-                <li class="term__item"><span class="term__part" lang="la">endo</span><span class="term__gloss">within</span></li>
-                <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">heart</span></li>
-                <li class="term__item"><span class="term__part" lang="la"><span class="term__stress">í</span>tis</span><span class="term__gloss">inflammation</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>inflammation of the inner layers of the heart</p>
-            </div>
-            <div class="term__controls" hidden>
-              <button class="term__next" type="button"><svg class="term__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M16.95 3.5v3.55h-3.55"/></svg>Take apart another term</button>
-              <span class="term__dots" aria-hidden="true"></span>
-            </div>
-  
-            <template>
-              <ol class="term__parts" aria-label="Parts of the term endocarditis">
-                <li class="term__item"><span class="term__part" lang="la">endo</span><span class="term__gloss">within</span></li>
-                <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">heart</span></li>
-                <li class="term__item"><span class="term__part" lang="la"><span class="term__stress">í</span>tis</span><span class="term__gloss">inflammation</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>inflammation of the inner layers of the heart</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Parts of the term tachycardia">
-                <li class="term__item"><span class="term__part" lang="la">tachy</span><span class="term__gloss">fast</span></li>
-                <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">heart</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">condition</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>rapid heartbeat</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Parts of the term bradykinesia">
-                <li class="term__item"><span class="term__part" lang="la">brady</span><span class="term__gloss">slow</span></li>
-                <li class="term__item"><span class="term__part" lang="la">kines</span><span class="term__gloss">movement</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">condition</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>slowness of movement</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Parts of the term chlorodontia">
-                <li class="term__item"><span class="term__part" lang="la">chlor</span><span class="term__gloss">green</span></li>
-                <li class="term__item"><span class="term__part" lang="la">odont</span><span class="term__gloss">tooth</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">condition</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>a green tint in the colour of milk teeth</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Parts of the term xanthodermia">
-                <li class="term__item"><span class="term__part" lang="la">xanth</span><span class="term__gloss">yellow</span></li>
-                <li class="term__item"><span class="term__part" lang="la">derm</span><span class="term__gloss">skin</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">condition</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>yellow colouring of the skin</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Parts of the term hysterectomia">
-                <li class="term__item"><span class="term__part" lang="la">hyster</span><span class="term__gloss">uterus</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ectomia</span><span class="term__gloss">removal</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>surgical removal of the uterus</p>
-            </template>
-          </figure>
-          <p class="hero__cred"><strong>Halyna Shpynta</strong>, Candidate of Philological Sciences (PhD) and associate professor. Taught Latin at Bogomolets National Medical University for 17&nbsp;years; examiner since 2011.</p>
-        </div>
+        <p class="hero__cred"><img class="hero__face" src="/assets/img/halyna-face-96.webp" srcset="/assets/img/halyna-face-96.webp 96w, /assets/img/halyna-face-192.webp 192w" sizes="4rem" width="96" height="96" alt=""><span><strong>Halyna Shpynta</strong>, Candidate of Philological Sciences (PhD) and associate professor. Taught Latin at Bogomolets National Medical University for 17&nbsp;years; examiner since 2011.</span></p>
+        <p class="hero__proof">My students have passed their final test with 159, 164 and 172&nbsp;points. <a href="#reviews">Results and reviews</a></p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="intro-title">
-      <div class="wrap intro">
-        <img class="intro__photo" src="/assets/img/halyna-portrait-400.webp" srcset="/assets/img/halyna-portrait-400.webp 400w, /assets/img/halyna-portrait-800.webp 800w" sizes="(min-width: 72em) 26rem, (min-width: 48em) 34vw, 100vw" width="400" height="500" alt="Halyna Shpynta on a rooftop terrace above the city, in a black leather jacket and a white scarf" loading="lazy">
-        <div class="intro__text">
-          <h2 id="intro-title">Halyna Shpynta <span class="muted">(Voskoboinyk)</span></h2>
-          <p>Latin was one of the core languages of my university degree, and from 2007 to 2024 I taught it at Bogomolets National Medical University in Kyiv: to students of medicine, dentistry and pharmacy, to international students and to medical-lyceum pupils.</p>
-          <p>I wrote a dissertation and a monograph on Latin terminology and co-authored workbooks on Latin and medical terminology, including the <cite>Medical Latin Terminology Workbook</cite> in English. My publications are listed on my <a href="https://scholar.google.com/citations?user=CSoCYNIAAAAJ">Google Scholar profile</a>. I also worked in the dean’s office for international students. In 2024 I moved to Czechia with my family, and now I teach online.</p>
-          <p>My job isn’t just to explain Latin. I bring order to what you’ve already covered, break difficult topics down step by step and show you the logic of medical terms.</p>
-          <ul class="points">
-            <li><strong>An examiner’s view</strong> I know the typical traps and mistakes where students most often lose points in the final test.</li>
-            <li><strong>The essentials, nothing extra</strong> I explain difficult grammar in plain words and through clear algorithm tables.</li>
-          </ul>
-          <blockquote class="intro__quote"><p>My goal is for you to stop fearing Latin, see its clear system and pass your final test calmly, with a high score.</p></blockquote>
-          <p><a href="/en/about/">My story</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--band" aria-labelledby="method-title">
+    <section class="section section--band" id="courses" aria-labelledby="offers-title">
       <div class="wrap">
         <div class="section__head">
-          <h2 id="method-title">How lessons work</h2>
-        </div>
-        <ul class="method">
-          <li>
-            <h3>About 80% of each lesson is practice</h3>
-            <p>There is theory, of course. But my aim is for you to find the pattern yourself, draw the conclusion and apply it to a new task.</p>
-          </li>
-          <li>
-            <h3>Exercises made for you</h3>
-            <p>I design and choose interactive exercises for each student: some need more examples, some a diagram, some repetition across different tasks.</p>
-          </li>
-          <li>
-            <h3>Lessons on Zoom</h3>
-            <p>Every session is recorded and available for the whole academic year. After a lesson I send PDFs and screenshots when needed.</p>
-          </li>
-          <li>
-            <h3>Telegram support 24/6</h3>
-            <p>Message me with any question between lessons.</p>
-          </li>
-          <li>
-            <h3>Finding the gap together</h3>
-            <p>I don’t just hand you the answer: together we find exactly where the gap is and what stops you understanding it.</p>
-          </li>
-          <li>
-            <h3>Honest about vocabulary</h3>
-            <p>You’ll still have to learn the words. There’s no magic. But you’ll know what you’re learning and why.</p>
-          </li>
-        </ul>
-        <figure class="method-figure">
-          <img src="/assets/img/lesson-notes.webp" width="441" height="324" alt="Whiteboard from a Zoom lesson: Latin anatomical phrases with the teacher’s red and green marks and an adjective declension table" loading="lazy">
-          <figcaption>From a lesson: agreeing adjectives with nouns in anatomical terms.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="courses" aria-labelledby="offers-title">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 id="offers-title">Courses</h2>
-          <p class="muted">All lessons are online, one-to-one or in mini-groups. Prices are in US dollars.</p>
+          <h2 id="offers-title">Courses and prices</h2>
+          <p>All lessons are online, on Zoom, with support on Telegram. Prices are in US dollars.</p>
         </div>
         <ul class="offers">
-          <li data-course="main">
-            <a class="offers__name" href="/en/courses/#main-course">Main course “Medical Latin”</a>
-            <span class="offers__desc">In 2 months: grammar, prescriptions and clinical terminology, 8, 12 or 16 lessons. The next group starts on 11 January 2027. For $22: the recorded noun module only.</span>
-            <span class="offers__price">from $22</span>
+          <li class="offer" data-course="main">
+            <h3 class="offer__name"><a href="/en/courses/#main-course">Main course “Medical Latin”</a></h3>
+            <p class="offer__lede">Grammar, prescriptions and clinical terminology in 2&nbsp;months.</p>
+            <p class="offer__price">from $110<span class="offer__unit"><span lang="la">Basis</span> level in a mini-group</span></p>
+            <ul class="offer__facts">
+              <li>8, 12 or 16&nbsp;lessons: <span lang="la">Basis</span>, <span lang="la">Medium</span> and <span lang="la">Maxi</span> levels</li>
+              <li>Mini-group of 3–⁠5, or one-to-one</li>
+              <li>The next group starts on 11 January 2027</li>
+            </ul>
+            <p class="offer__note">The recorded noun module alone: $22.</p>
+            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=Main%20course%20%E2%80%9CMedical%20Latin%E2%80%9D%20in%202%20months">Sign up<span class="visually-hidden"> for the main course</span></a>
           </li>
-          <li data-course="express">
-            <a class="offers__name" href="/en/courses/#express">Express course</a>
-            <span class="offers__desc">6 days of intensive work before your final module test. Groups start on 8 and 22 February and 9 March 2027; $56 in a group if you book by 30 January.</span>
-            <span class="offers__price">from $56</span>
+          <li class="offer" data-course="express">
+            <h3 class="offer__name"><a href="/en/courses/#express">Express course</a></h3>
+            <p class="offer__lede">6 lessons in 6&nbsp;days before your final module test: one clear system instead of chaos.</p>
+            <p class="offer__price">$56<span class="offer__unit">in a mini-group if you book by 30 January</span></p>
+            <ul class="offer__facts">
+              <li>Grammar, prescriptions, clinical terminology and a mock final test</li>
+              <li>Mini-group of 4 or more, or one-to-one</li>
+              <li>Groups start on 8 and 22 February and 9 March 2027</li>
+            </ul>
+            <p class="offer__deadline">The price goes up each week: $63 from 31 January.</p>
+            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=Express%20course%3A%206%20days%20before%20your%20final%20module%20test">Sign up<span class="visually-hidden"> for the express course</span></a>
           </li>
-          <li data-course="exam">
-            <a class="offers__name" href="/en/courses/#exam-prep">Exam preparation</a>
-            <span class="offers__desc">Built on the express course programme, focused on your weak spots. Usually 5–⁠10 lessons, one-to-one or in a pair.</span>
-            <span class="offers__price">on request</span>
-          </li>
-          <li data-course="pronunciation">
-            <a class="offers__name" href="/en/courses/#pronunciation">“Confident Pronunciation” intensive</a>
-            <span class="offers__desc">3 days: read terms without freezing and put the stress in the right place.</span>
-            <span class="offers__price">from $12</span>
-          </li>
-          <li data-course="trial">
-            <a class="offers__name" href="/en/courses/#trial">Trial lesson with a level test</a>
-            <span class="offers__desc">We get to know each other, work through tasks from every key topic and see what can be fixed, and how soon. 50–⁠55&nbsp;min.</span>
-            <span class="offers__price">$15</span>
-          </li>
-          <li data-course="individual">
-            <a class="offers__name" href="/en/courses/#one-to-one">One-to-one lessons</a>
-            <span class="offers__desc">At your pace, on your topics, 55–⁠60&nbsp;min. Schoolchildren $18, students from $25 a lesson; packages available.</span>
-            <span class="promo" data-until="2027-01-10"><strong>10% off</strong> for students until 10&nbsp;January</span>
-            <span class="offers__price">from $18</span>
-          </li>
-          <li data-course="viva">
-            <a class="offers__name" href="/en/courses/#viva-latina"><span lang="la">VIVA LATINA</span></a>
-            <span class="offers__desc">Latin as a language, a history and the culture of Rome: <span lang="la">LATINUM: Past &amp; Praesent</span> (starts 19 April 2027) and <span lang="la">LATINA: Lingua, Historia, Culturae</span>.</span>
-            <span class="offers__price">on request</span>
+          <li class="offer" data-course="individual">
+            <h3 class="offer__name"><a href="/en/courses/#one-to-one">One-to-one lessons</a></h3>
+            <p class="offer__lede">At your pace, on your topics and gaps.</p>
+            <p class="offer__price">from $18<span class="offer__unit">a lesson</span></p>
+            <ul class="offer__facts">
+              <li>Lessons of 55–⁠60&nbsp;min, at times we agree together</li>
+              <li>Students from $25 a lesson; packages of 5, 10 or 16</li>
+              <li>Schoolchildren $18 a lesson</li>
+            </ul>
+            <p class="promo" data-until="2027-01-10"><strong>10% off</strong> for students until 10&nbsp;January</p>
+            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=One-to-one%20lessons%20(single%20or%20a%20package)&amp;entry.931536650=One-to-one">Sign up<span class="visually-hidden"> for one-to-one lessons</span></a>
           </li>
         </ul>
-        <a class="more-link" href="/en/courses/">Programmes, formats and all prices</a>
+
+        <div class="trial-offer" data-course="trial">
+          <div class="trial-offer__text">
+            <h3>Not sure what to choose? Start with a trial lesson</h3>
+            <p>We get to know each other, work through tasks from every key topic and see what can be fixed, and how soon. 50–⁠55&nbsp;min.</p>
+          </div>
+          <p class="trial-offer__price">$15</p>
+          <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSeb7xTJE3DWVosx-4O6E1X3mXUDowodpXy49RL-2h_mQMIC_Q/viewform?hl=en&amp;usp=pp_url&amp;entry.1585744576=Trial%20lesson%20with%20a%20level%20test">Sign up for a trial lesson</a>
+        </div>
+
+        <h3 class="more-offers__title">More courses</h3>
+        <ul class="more-offers">
+          <li data-course="exam"><a class="more-offers__name" href="/en/courses/#exam-prep">Exam preparation</a><span class="more-offers__desc">One-to-one or in a pair, focused on your weak spots. Usually 5–⁠10 lessons.</span><span class="more-offers__price">on request</span></li>
+          <li data-course="pronunciation"><a class="more-offers__name" href="/en/courses/#pronunciation">“Confident Pronunciation” intensive</a><span class="more-offers__desc">3 days: read terms without freezing and put the stress in the right place.</span><span class="more-offers__price">from $12</span></li>
+          <li data-course="viva"><a class="more-offers__name" href="/en/courses/#viva-latina"><span lang="la">VIVA LATINA</span></a><span class="more-offers__desc">Latin as a language, a history and the culture of Rome. The <span lang="la">LATINUM: Past &amp; Praesent</span> course starts on 19 April 2027.</span><span class="more-offers__price">on request</span></li>
+        </ul>
+        <a class="more-link" href="/en/courses/">All programmes and prices</a>
       </div>
     </section>
 
-    <section class="section section--band" id="reviews" aria-labelledby="results-title">
+    <section class="section" id="reviews" aria-labelledby="results-title">
       <div class="wrap">
         <div class="section__head">
           <h2 id="results-title">Student results</h2>
@@ -355,16 +312,137 @@
       </div>
     </section>
 
-    <section class="section" id="sign-up" aria-labelledby="signup-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="intl-title">For international students</h2>
-          <p>All my courses are available in English, for students of medical, dental and pharmacy faculties at any university. At Bogomolets National Medical University I taught international students for many years and also worked in the dean’s office for international students.</p>
+    <section class="section section--band" aria-labelledby="intro-title">
+      <div class="wrap intro">
+        <img class="intro__photo" src="/assets/img/halyna-portrait-400.webp" srcset="/assets/img/halyna-portrait-400.webp 400w, /assets/img/halyna-portrait-800.webp 800w" sizes="(min-width: 72em) 26rem, (min-width: 48em) 34vw, 100vw" width="400" height="500" alt="Halyna Shpynta on a rooftop terrace above the city, in a black leather jacket and a white scarf" loading="lazy">
+        <div class="intro__text">
+          <h2 id="intro-title">Halyna Shpynta <span class="muted">(Voskoboinyk)</span></h2>
+          <p>Latin was one of the core languages of my university degree, and from 2007 to 2024 I taught it at Bogomolets National Medical University in Kyiv: to students of medicine, dentistry and pharmacy, to international students and to medical-lyceum pupils.</p>
+          <p>I wrote a dissertation and a monograph on Latin terminology and co-authored workbooks on Latin and medical terminology, including the <cite>Medical Latin Terminology Workbook</cite> in English. My publications are listed on my <a href="https://scholar.google.com/citations?user=CSoCYNIAAAAJ">Google Scholar profile</a>. I also worked in the dean’s office for international students. In 2024 I moved to Czechia with my family, and now I teach online.</p>
+          <p>My job isn’t just to explain Latin. I bring order to what you’ve already covered, break difficult topics down step by step and show you the logic of medical terms.</p>
+          <ul class="points">
+            <li><strong>An examiner’s view</strong> I know the typical traps and mistakes where students most often lose points in the final test.</li>
+            <li><strong>The essentials, nothing extra</strong> I explain difficult grammar in plain words and through clear algorithm tables.</li>
+          </ul>
+          <blockquote class="intro__quote"><p>My goal is for you to stop fearing Latin, see its clear system and pass your final test calmly, with a high score.</p></blockquote>
+          <p><a href="/en/about/">My story</a></p>
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="method-title">How lessons work</h2>
+          <p>I’ll show you what every term is made of, so you understand what you’re learning and why.</p>
+        </div>
+        <ul class="method">
+          <li>
+            <h3>About 80% of each lesson is practice</h3>
+            <p>There is theory, of course. But my aim is for you to find the pattern yourself, draw the conclusion and apply it to a new task.</p>
+          </li>
+          <li>
+            <h3>Exercises made for you</h3>
+            <p>I design and choose interactive exercises for each student: some need more examples, some a diagram, some repetition across different tasks.</p>
+          </li>
+          <li>
+            <h3>Lessons on Zoom</h3>
+            <p>Every session is recorded and available for the whole academic year. After a lesson I send PDFs and screenshots when needed.</p>
+          </li>
+          <li>
+            <h3>Telegram support 24/6</h3>
+            <p>Message me with any question between lessons.</p>
+          </li>
+          <li>
+            <h3>Finding the gap together</h3>
+            <p>I don’t just hand you the answer: together we find exactly where the gap is and what stops you understanding it.</p>
+          </li>
+          <li>
+            <h3>Honest about vocabulary</h3>
+            <p>You’ll still have to learn the words. There’s no magic. But you’ll know what you’re learning and why.</p>
+          </li>
+        </ul>
+        <div class="method-demo">
+          <div class="term-card">
+            <p class="term-card__title">A term, taken apart</p>
+            <figure class="term" aria-labelledby="term-caption">
+              <figcaption id="term-caption" class="visually-hidden">Example: a medical term taken apart</figcaption>
+              <div class="term__body" aria-live="polite">
+                <ol class="term__parts" aria-label="Parts of the term endocarditis">
+                  <li class="term__item"><span class="term__part" lang="la">endo</span><span class="term__gloss">within</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">heart</span></li>
+                  <li class="term__item"><span class="term__part" lang="la"><span class="term__stress">í</span>tis</span><span class="term__gloss">inflammation</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>inflammation of the inner layers of the heart</p>
+              </div>
+              <div class="term__controls" hidden>
+                <button class="term__next" type="button"><svg class="term__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M16.95 3.5v3.55h-3.55"/></svg>Take apart another term</button>
+                <span class="term__dots" aria-hidden="true"></span>
+              </div>
+
+              <template>
+                <ol class="term__parts" aria-label="Parts of the term endocarditis">
+                  <li class="term__item"><span class="term__part" lang="la">endo</span><span class="term__gloss">within</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">heart</span></li>
+                  <li class="term__item"><span class="term__part" lang="la"><span class="term__stress">í</span>tis</span><span class="term__gloss">inflammation</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>inflammation of the inner layers of the heart</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Parts of the term tachycardia">
+                  <li class="term__item"><span class="term__part" lang="la">tachy</span><span class="term__gloss">fast</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">heart</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">condition</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>rapid heartbeat</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Parts of the term bradykinesia">
+                  <li class="term__item"><span class="term__part" lang="la">brady</span><span class="term__gloss">slow</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">kines</span><span class="term__gloss">movement</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">condition</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>slowness of movement</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Parts of the term chlorodontia">
+                  <li class="term__item"><span class="term__part" lang="la">chlor</span><span class="term__gloss">green</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">odont</span><span class="term__gloss">tooth</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">condition</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>a green tint in the colour of milk teeth</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Parts of the term xanthodermia">
+                  <li class="term__item"><span class="term__part" lang="la">xanth</span><span class="term__gloss">yellow</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">derm</span><span class="term__gloss">skin</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">condition</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>yellow colouring of the skin</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Parts of the term hysterectomia">
+                  <li class="term__item"><span class="term__part" lang="la">hyster</span><span class="term__gloss">uterus</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ectomia</span><span class="term__gloss">removal</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>surgical removal of the uterus</p>
+              </template>
+            </figure>
+          </div>
+          <figure class="method-figure">
+            <img src="/assets/img/lesson-notes.webp" width="441" height="324" alt="Whiteboard from a Zoom lesson: Latin anatomical phrases with the teacher’s red and green marks and an adjective declension table" loading="lazy">
+            <figcaption>From a lesson: agreeing adjectives with nouns in anatomical terms.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band" id="sign-up" aria-labelledby="signup-title">
+      <div class="wrap split split--signup">
         <div>
           <h2 id="signup-title">How to sign up</h2>
           <ol class="steps">
-            <li><span>Message me in Direct or fill in the form. It takes 2&nbsp;minutes.</span></li>
+            <li><span>Fill in the form (it takes 2&nbsp;minutes) or message me in Direct.</span></li>
             <li><span>We start with a trial lesson with a level test.</span></li>
             <li><span>Together we choose the format, length and schedule that suit you.</span></li>
           </ol>
@@ -378,6 +456,10 @@
             <div><dt>WhatsApp</dt><dd><a href="https://wa.me/380672204388">+380&nbsp;67&nbsp;220&nbsp;43&nbsp;88</a></dd></div>
             <div><dt>Email</dt><dd><a href="mailto:info@medicallatin.com">info@medicallatin.com</a></dd></div>
           </dl>
+        </div>
+        <div>
+          <h2 id="intl-title">For international students</h2>
+          <p>All my courses are available in English, for students of medical, dental and pharmacy faculties at any university. At Bogomolets National Medical University I taught international students for many years and also worked in the dean’s office for international students.</p>
         </div>
       </div>
     </section>

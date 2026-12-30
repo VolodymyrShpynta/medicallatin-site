@@ -1,4 +1,4 @@
-// Hero: "Розібрати інший термін" cycles through the terms kept in <template> elements.
+// How lessons work: "Розібрати інший термін" cycles through the terms kept in <template> elements.
 (() => {
   const figure = document.querySelector(".term");
   if (!figure) return;

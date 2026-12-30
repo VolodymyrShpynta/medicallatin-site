@@ -54,197 +54,154 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero__inner">
-        <div class="hero__text">
-          <p class="pill pill--dot pill--live">Новий набір: старт групи 11.01.2027</p>
-          <h1 id="hero-title">Медична латина через логіку, а&nbsp;не зубріння</h1>
-          <p class="lede">Покажу, з чого складається кожен термін, і ви зрозумієте, що саме вчите і навіщо.</p>
-          <div class="cta-row">
-            <a class="btn btn--primary" href="https://ig.me/m/lingualatina_halyna">Написати в Direct</a>
-            <a class="btn btn--secondary" href="/courses/">Курси і ціни</a>
+        <h1 id="hero-title">Медична латина через логіку, а&nbsp;не зубріння</h1>
+        <p class="lede">Онлайн-заняття для студентів медичних, стоматологічних і фармацевтичних факультетів: основний курс, експрес-курс перед ПК та індивідуальні заняття.</p>
+        <div class="finder">
+          <h2 class="finder__title" id="finder-title">Яка у вас ситуація?</h2>
+          <div class="finder__choices" role="radiogroup" aria-labelledby="finder-title">
+            <label class="chip"><input type="radio" name="situation" id="sit-soon" checked><span>ПК уже скоро</span></label>
+            <label class="chip"><input type="radio" name="situation" id="sit-months"><span>До ПК 1–⁠2 місяці</span></label>
+            <label class="chip"><input type="radio" name="situation" id="sit-term"><span>Хочу розібратися за семестр</span></label>
+            <label class="chip"><input type="radio" name="situation" id="sit-school"><span>Я школяр</span></label>
+            <label class="chip"><input type="radio" name="situation" id="sit-start"><span>Не знаю, з чого почати</span></label>
           </div>
-          <dl class="metrics">
-            <div><dt>викладання в НМУ</dt><dd>17 років</dd></div>
-            <div><dt>екзаменатор</dt><dd>з 2011</dd></div>
-            <div><dt>практики на заняттях</dt><dd>80&nbsp;%</dd></div>
-            <div><dt>підтримка в Telegram</dt><dd>24/6</dd></div>
-          </dl>
+          <div class="finder__picks" aria-live="polite">
+            <article class="pick" id="pick-soon" data-course="express" aria-labelledby="pick-soon-title">
+              <h3 id="pick-soon-title">Експрес-курс: 6&nbsp;днів перед ПК</h3>
+              <p>Повторення й систематизація: граматика, рецепт, клінічна термінологія і тестовий ПК.</p>
+              <dl class="pick__facts">
+                <div><dt>Старт</dt><dd>8.02, 22.02 або 9.03.2027</dd></div>
+                <div><dt>Формат</dt><dd>Міні-група від 4 осіб або індивідуально</dd></div>
+              </dl>
+              <p class="pick__price"><strong>2222&nbsp;грн</strong><span>у міні-групі при записі до 30.01; індивідуально — 6000&nbsp;грн</span></p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%95%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81-%D0%BA%D1%83%D1%80%D1%81%3A%206%20%D0%B4%D0%BD%D1%96%D0%B2%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%9F%D0%9A">Записатися на експрес-курс</a>
+                <a class="pick__more" href="/courses/#ekspres">Програма і ціни</a>
+              </div>
+            </article>
+            <article class="pick" id="pick-months" data-course="main" aria-labelledby="pick-months-title">
+              <h3 id="pick-months-title">Основний курс «Медична латина» за 2&nbsp;місяці</h3>
+              <p>Граматика, рецептура й клінічна термінологія: 8, 12 або 16&nbsp;занять.</p>
+              <dl class="pick__facts">
+                <div><dt>Старт</dt><dd>11.01.2027, міні-група</dd></div>
+                <div><dt>Формат</dt><dd>Міні-група 3–⁠5 осіб або індивідуально</dd></div>
+              </dl>
+              <p class="pick__price"><strong>від 4400&nbsp;грн</strong><span>у міні-групі; індивідуально — від 8000&nbsp;грн</span></p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%C2%AB%D0%9C%D0%B5%D0%B4%D0%B8%D1%87%D0%BD%D0%B0%20%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D0%B0%C2%BB%20%D0%B7%D0%B0%202%20%D0%BC%D1%96%D1%81%D1%8F%D1%86%D1%96">Записатися на основний курс</a>
+                <a class="pick__more" href="/courses/#osnovnyi">Програма і ціни</a>
+              </div>
+            </article>
+            <article class="pick" id="pick-term" data-course="individual" aria-labelledby="pick-term-title">
+              <h3 id="pick-term-title">Індивідуальні заняття</h3>
+              <p>Формат 1:1 у вашому темпі: працюємо саме з вашими темами й прогалинами. Заняття 55–⁠60&nbsp;хв.</p>
+              <dl class="pick__facts">
+                <div><dt>Абонементи</dt><dd>5, 10 або 16&nbsp;занять</dd></div>
+                <div><dt>Оплата</dt><dd>Передоплата, мінімум за 3&nbsp;заняття</dd></div>
+              </dl>
+              <p class="pick__price"><strong>від 1000&nbsp;грн</strong><span>за заняття</span></p>
+              <p class="promo" data-until="2027-01-10"><strong>−10&nbsp;%</strong> для студентів до 10&nbsp;січня</p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%86%D0%BD%D0%B4%D0%B8%D0%B2%D1%96%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D1%82%D1%8F%20(%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D1%96%20%D0%B0%D0%B1%D0%BE%20%D0%B0%D0%B1%D0%BE%D0%BD%D0%B5%D0%BC%D0%B5%D0%BD%D1%82)&amp;entry.978172498=%D0%86%D0%BD%D0%B4%D0%B8%D0%B2%D1%96%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE">Записатися на індивідуальні заняття</a>
+                <a class="pick__more" href="/courses/#individualno">Програма і ціни</a>
+              </div>
+            </article>
+            <article class="pick" id="pick-school" data-course="individual" aria-labelledby="pick-school-title">
+              <h3 id="pick-school-title">Заняття для школярів</h3>
+              <p>Індивідуально, 55–⁠60&nbsp;хв. Спеціалізована підготовка до вступу у виш — за запитом.</p>
+              <dl class="pick__facts">
+                <div><dt>Абонементи</dt><dd>5 занять — 3400&nbsp;грн, 8 — 5300&nbsp;грн, 10 — 6700&nbsp;грн</dd></div>
+              </dl>
+              <p class="pick__price"><strong>700&nbsp;грн</strong><span>за заняття</span></p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%86%D0%BD%D0%B4%D0%B8%D0%B2%D1%96%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D1%82%D1%8F%20(%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D1%96%20%D0%B0%D0%B1%D0%BE%20%D0%B0%D0%B1%D0%BE%D0%BD%D0%B5%D0%BC%D0%B5%D0%BD%D1%82)&amp;entry.978172498=%D0%86%D0%BD%D0%B4%D0%B8%D0%B2%D1%96%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE">Записатися на заняття</a>
+                <a class="pick__more" href="/courses/#individualno">Програма і ціни</a>
+              </div>
+            </article>
+            <article class="pick" id="pick-start" data-course="trial" aria-labelledby="pick-start-title">
+              <h3 id="pick-start-title">Пробне заняття з діагностикою рівня знань</h3>
+              <p>Знайомство, завдання з усіх ключових тем і план: що і за який час можна виправити.</p>
+              <dl class="pick__facts">
+                <div><dt>Тривалість</dt><dd>50–⁠55&nbsp;хв</dd></div>
+              </dl>
+              <p class="pick__price"><strong>600&nbsp;грн</strong></p>
+              <div class="pick__actions">
+                <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%9F%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D1%82%D1%8F%20%D0%B7%20%D0%B4%D1%96%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%BE%D1%8E%20%D1%80%D1%96%D0%B2%D0%BD%D1%8F%20%D0%B7%D0%BD%D0%B0%D0%BD%D1%8C">Записатися на пробне заняття</a>
+                <a class="pick__more" href="/courses/#probne">Програма і ціни</a>
+              </div>
+            </article>
+          </div>
         </div>
-
-        <div class="hero__card">
-          <div class="hero__card-head"><span class="hero__card-title">Розбір терміна</span><span class="pill pill--tag">Логіка &gt; зубріння</span></div>
-          <figure class="term is-animating" aria-labelledby="term-caption">
-            <figcaption id="term-caption" class="visually-hidden">Приклад: медичний термін, розібраний на частини</figcaption>
-            <div class="term__body" aria-live="polite">
-              <ol class="term__parts" aria-label="Частини терміна endocarditis">
-                <li class="term__item"><span class="term__part" lang="la">endo</span><span class="term__gloss">всередині</span></li>
-                <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">серце</span></li>
-                <li class="term__item"><span class="term__part" lang="la"><span class="term__stress">í</span>tis</span><span class="term__gloss">запалення</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>запалення внутрішніх шарів серця</p>
-            </div>
-            <div class="term__controls" hidden>
-              <button class="term__next" type="button"><svg class="term__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M16.95 3.5v3.55h-3.55"/></svg>Розібрати інший термін</button>
-              <span class="term__dots" aria-hidden="true"></span>
-            </div>
-  
-            <template>
-              <ol class="term__parts" aria-label="Частини терміна endocarditis">
-                <li class="term__item"><span class="term__part" lang="la">endo</span><span class="term__gloss">всередині</span></li>
-                <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">серце</span></li>
-                <li class="term__item"><span class="term__part" lang="la"><span class="term__stress">í</span>tis</span><span class="term__gloss">запалення</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>запалення внутрішніх шарів серця</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Частини терміна tachycardia">
-                <li class="term__item"><span class="term__part" lang="la">tachy</span><span class="term__gloss">швидкий</span></li>
-                <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">серце</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">стан</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>пришвидшене серцебиття</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Частини терміна bradykinesia">
-                <li class="term__item"><span class="term__part" lang="la">brady</span><span class="term__gloss">повільний</span></li>
-                <li class="term__item"><span class="term__part" lang="la">kines</span><span class="term__gloss">рух</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">стан</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>сповільненість рухів</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Частини терміна chlorodontia">
-                <li class="term__item"><span class="term__part" lang="la">chlor</span><span class="term__gloss">зелений</span></li>
-                <li class="term__item"><span class="term__part" lang="la">odont</span><span class="term__gloss">зуб</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">стан</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>поява зеленого відтінку у кольорі молочних зубів</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Частини терміна xanthodermia">
-                <li class="term__item"><span class="term__part" lang="la">xanth</span><span class="term__gloss">жовтий</span></li>
-                <li class="term__item"><span class="term__part" lang="la">derm</span><span class="term__gloss">шкіра</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">стан</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>жовте забарвлення шкіри</p>
-            </template>
-            <template>
-              <ol class="term__parts" aria-label="Частини терміна hysterectomia">
-                <li class="term__item"><span class="term__part" lang="la">hyster</span><span class="term__gloss">матка</span></li>
-                <li class="term__item"><span class="term__part" lang="la">ectomia</span><span class="term__gloss">видалення</span></li>
-              </ol>
-              <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>хірургічне видалення матки</p>
-            </template>
-          </figure>
-          <p class="hero__cred"><strong>Галина Шпинта</strong>, кандидат філологічних наук, доцент. 17&nbsp;років викладала латину в НМУ імені О.&nbsp;О.&nbsp;Богомольця, екзаменатор з 2011&nbsp;року.</p>
-        </div>
+        <p class="hero__cred"><img class="hero__face" src="/assets/img/halyna-face-96.webp" srcset="/assets/img/halyna-face-96.webp 96w, /assets/img/halyna-face-192.webp 192w" sizes="4rem" width="96" height="96" alt=""><span><strong>Галина Шпинта</strong>, кандидат філологічних наук, доцент. 17&nbsp;років викладала латину в НМУ імені О.&nbsp;О.&nbsp;Богомольця, екзаменатор з 2011&nbsp;року.</span></p>
+        <p class="hero__proof">Мої студенти складали ПК на 159, 164 і 172&nbsp;бали. <a href="#vidhuky">Результати й відгуки</a></p>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="intro-title">
-      <div class="wrap intro">
-        <img class="intro__photo" src="/assets/img/halyna-portrait-400.webp" srcset="/assets/img/halyna-portrait-400.webp 400w, /assets/img/halyna-portrait-800.webp 800w" sizes="(min-width: 72em) 26rem, (min-width: 48em) 34vw, 100vw" width="400" height="500" alt="Галина Шпинта на терасі над містом, у чорній шкіряній куртці та білому шарфі" loading="lazy">
-        <div class="intro__text">
-          <h2 id="intro-title">Галина Шпинта <span class="muted">(Воскобойник)</span></h2>
-          <p>Латина була однією з основних мов моєї спеціальності в університеті, а з 2007 до 2024&nbsp;року я викладала її в НМУ імені О.&nbsp;О.&nbsp;Богомольця: студентам медичного, стоматологічного й фармацевтичного факультетів, іноземним студентам і ліцеїстам.</p>
-          <p>Я авторка дисертації та монографії про латиномовну термінологію, співавторка робочих зошитів з латинської мови й медичної термінології. Список моїх праць — у <a href="https://scholar.google.com/citations?user=CSoCYNIAAAAJ">профілі Google Scholar</a>. Працювала в деканаті з іноземними студентами. У 2024&nbsp;році переїхала з родиною до Чехії й тепер навчаю онлайн.</p>
-          <p>Моє завдання не просто пояснити вам латину. Я систематизую те, що ви вже проходили, розкладаю складні теми по поличках і показую логіку медичних термінів.</p>
-          <ul class="points">
-            <li><strong>Погляд екзаменатора</strong> Знаю типові пастки й помилки, на яких студенти найчастіше втрачають бали на ПК.</li>
-            <li><strong>Концентрат без зайвого</strong> Пояснюю складну граматику простими словами й через чіткі алгоритми-таблички.</li>
-          </ul>
-          <blockquote class="intro__quote"><p>Моя мета — щоб ви перестали боятися латини, побачили її струнку систему й спокійно склали ПК на високий бал.</p></blockquote>
-          <p><a href="/about/">Моя історія</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--band" aria-labelledby="method-title">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 id="method-title">Як проходять заняття</h2>
-        </div>
-        <ul class="method">
-          <li>
-            <h3>Близько 80&nbsp;% заняття — практика</h3>
-            <p>Теорія, звичайно, є. Але моя мета, щоб ви самі знайшли закономірність, зробили висновок і застосували його в новому завданні.</p>
-          </li>
-          <li>
-            <h3>Вправи під вас</h3>
-            <p>Інтерактивні вправи я розробляю та підбираю під конкретного студента: комусь потрібно більше прикладів, комусь схема, комусь повторити кілька разів у різних завданнях.</p>
-          </li>
-          <li>
-            <h3>Заняття в Zoom</h3>
-            <p>Усі зустрічі в записі й доступні протягом навчального року. Після заняття за потреби надсилаю PDF-матеріали та скріни.</p>
-          </li>
-          <li>
-            <h3>Підтримка в Telegram 24/6</h3>
-            <p>Пишіть з будь-якими питаннями між заняттями.</p>
-          </li>
-          <li>
-            <h3>Шукаємо прогалину разом</h3>
-            <p>Я не просто даю готову відповідь: ми разом знаходимо, де саме виникла прогалина і що заважає її зрозуміти.</p>
-          </li>
-          <li>
-            <h3>Чесно про лексику</h3>
-            <p>Лексику все одно доведеться вчити. Магії не буде. Зате вам буде зрозуміло, що саме ви вчите і навіщо.</p>
-          </li>
-        </ul>
-        <figure class="method-figure">
-          <img src="/assets/img/lesson-notes.webp" width="441" height="324" alt="Дошка із заняття в Zoom: латинські анатомічні словосполучення з позначками викладача червоним і зеленим, таблиця відмінювання прикметників" loading="lazy">
-          <figcaption>Фрагмент заняття: узгоджуємо прикметники з іменниками в анатомічних термінах.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="kursy" aria-labelledby="offers-title">
+    <section class="section section--band" id="kursy" aria-labelledby="offers-title">
       <div class="wrap">
         <div class="section__head">
           <h2 id="offers-title">Курси і ціни</h2>
-          <p class="muted">Заняття онлайн, індивідуально або в міні-групах.</p>
+          <p>Усі заняття онлайн, у Zoom, з підтримкою в Telegram.</p>
         </div>
         <ul class="offers">
-          <li data-course="main">
-            <a class="offers__name" href="/courses/#osnovnyi">Основний курс «Медична латина»</a>
-            <span class="offers__desc">За 2 місяці: граматика, рецептура й клінічна термінологія, 8, 12 або 16&nbsp;занять. Старт групи 11.01.2027. За 899&nbsp;грн — лише модуль «Іменник» у записі.</span>
-            <span class="offers__price">від 899&nbsp;грн</span>
+          <li class="offer" data-course="main">
+            <h3 class="offer__name"><a href="/courses/#osnovnyi">Основний курс «Медична латина»</a></h3>
+            <p class="offer__lede">Граматика, рецептура й клінічна термінологія за 2&nbsp;місяці.</p>
+            <p class="offer__price">від 4400&nbsp;грн<span class="offer__unit">рівень <span lang="la">Basis</span> у міні-групі</span></p>
+            <ul class="offer__facts">
+              <li>8, 12 або 16&nbsp;занять: рівні <span lang="la">Basis</span>, <span lang="la">Medium</span>, <span lang="la">Maxi</span></li>
+              <li>Міні-група 3–⁠5 осіб або індивідуально</li>
+              <li>Старт групи 11.01.2027</li>
+            </ul>
+            <p class="offer__note">Модуль «Іменник» у записі — 899&nbsp;грн.</p>
+            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%B8%D0%B9%20%D0%BA%D1%83%D1%80%D1%81%20%C2%AB%D0%9C%D0%B5%D0%B4%D0%B8%D1%87%D0%BD%D0%B0%20%D0%BB%D0%B0%D1%82%D0%B8%D0%BD%D0%B0%C2%BB%20%D0%B7%D0%B0%202%20%D0%BC%D1%96%D1%81%D1%8F%D1%86%D1%96">Записатися<span class="visually-hidden"> на основний курс</span></a>
           </li>
-          <li data-course="express">
-            <a class="offers__name" href="/courses/#ekspres">Експрес-курс</a>
-            <span class="offers__desc">6 днів інтенсиву перед ПК. Старт потоків 8.02, 22.02 і 9.03.2027; 2222&nbsp;грн у групі при записі до 30.01.</span>
-            <span class="offers__price">від 2222&nbsp;грн</span>
+          <li class="offer" data-course="express">
+            <h3 class="offer__name"><a href="/courses/#ekspres">Експрес-курс</a></h3>
+            <p class="offer__lede">6 занять за 6&nbsp;днів перед ПК: цілісна система замість хаосу.</p>
+            <p class="offer__price">2222&nbsp;грн<span class="offer__unit">у міні-групі при записі до 30.01</span></p>
+            <ul class="offer__facts">
+              <li>Граматика, рецепт, клінічна термінологія й тестовий ПК</li>
+              <li>Міні-група від 4 осіб або індивідуально</li>
+              <li>Потоки 8.02, 22.02 і 9.03.2027</li>
+            </ul>
+            <p class="offer__deadline">З 31.01 — 2522&nbsp;грн, далі ціна зростає на 300&nbsp;грн щотижня.</p>
+            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%95%D0%BA%D1%81%D0%BF%D1%80%D0%B5%D1%81-%D0%BA%D1%83%D1%80%D1%81%3A%206%20%D0%B4%D0%BD%D1%96%D0%B2%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%9F%D0%9A">Записатися<span class="visually-hidden"> на експрес-курс</span></a>
           </li>
-          <li data-course="exam">
-            <a class="offers__name" href="/courses/#pidhotovka">Підготовка до ПК чи іспиту</a>
-            <span class="offers__desc">На основі програми експрес-курсу, з акцентом на ваших слабких місцях. Зазвичай 5–⁠10 занять, індивідуально або в парі.</span>
-            <span class="offers__price">за запитом</span>
-          </li>
-          <li data-course="pronunciation">
-            <a class="offers__name" href="/courses/#vymova">Інтенсив «Впевнена вимова»</a>
-            <span class="offers__desc">3 дні: читаєте терміни без ступору й ставите правильний наголос.</span>
-            <span class="offers__price">від 499&nbsp;грн</span>
-          </li>
-          <li data-course="trial">
-            <a class="offers__name" href="/courses/#probne">Пробне заняття з діагностикою</a>
-            <span class="offers__desc">Знайомство, завдання з усіх ключових тем і план: що і за який час можна виправити. 50–⁠55&nbsp;хв.</span>
-            <span class="offers__price">600&nbsp;грн</span>
-          </li>
-          <li data-course="individual">
-            <a class="offers__name" href="/courses/#individualno">Індивідуальні заняття</a>
-            <span class="offers__desc">Формат 1:1 у вашому темпі, 55–⁠60&nbsp;хв. Школярі — 700&nbsp;грн, студенти — від 1000&nbsp;грн за заняття; є абонементи.</span>
-            <span class="promo" data-until="2027-01-10"><strong>−10&nbsp;%</strong> для студентів до 10&nbsp;січня</span>
-            <span class="offers__price">від 700&nbsp;грн</span>
-          </li>
-          <li data-course="viva">
-            <a class="offers__name" href="/courses/#viva-latina"><span lang="la">VIVA LATINA</span></a>
-            <span class="offers__desc">Латина як мова, історія й культура Риму: <span lang="la">LATINUM: Past &amp; Praesent</span> (старт 19.04.2027) і <span lang="la">LATINA: Lingua, Historia, Culturae</span>.</span>
-            <span class="offers__price">за запитом</span>
+          <li class="offer" data-course="individual">
+            <h3 class="offer__name"><a href="/courses/#individualno">Індивідуальні заняття</a></h3>
+            <p class="offer__lede">Формат 1:1 у вашому темпі, з вашими темами й прогалинами.</p>
+            <p class="offer__price">від 700&nbsp;грн<span class="offer__unit">за заняття</span></p>
+            <ul class="offer__facts">
+              <li>Заняття 55–⁠60&nbsp;хв, час узгоджуємо разом</li>
+              <li>Студенти — від 1000&nbsp;грн, абонементи на 5, 10 або 16&nbsp;занять</li>
+              <li>Школярі — 700&nbsp;грн за заняття</li>
+            </ul>
+            <p class="promo" data-until="2027-01-10"><strong>−10&nbsp;%</strong> для студентів до 10&nbsp;січня</p>
+            <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%86%D0%BD%D0%B4%D0%B8%D0%B2%D1%96%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%96%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D1%82%D1%8F%20(%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D1%96%20%D0%B0%D0%B1%D0%BE%20%D0%B0%D0%B1%D0%BE%D0%BD%D0%B5%D0%BC%D0%B5%D0%BD%D1%82)&amp;entry.978172498=%D0%86%D0%BD%D0%B4%D0%B8%D0%B2%D1%96%D0%B4%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE">Записатися<span class="visually-hidden"> на індивідуальні заняття</span></a>
           </li>
         </ul>
-        <a class="more-link" href="/courses/">Програми, формати та всі ціни</a>
+
+        <div class="trial-offer" data-course="trial">
+          <div class="trial-offer__text">
+            <h3>Не знаєте, що обрати? Почніть з пробного заняття</h3>
+            <p>Знайомство, завдання з усіх ключових тем і план: що і за який час можна виправити. 50–⁠55&nbsp;хв.</p>
+          </div>
+          <p class="trial-offer__price">600&nbsp;грн</p>
+          <a class="btn btn--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdc-5gryQdECAscooPXOJWJ86hRHnCQi1w2IDstTpJMHwz3EA/viewform?hl=uk&amp;usp=pp_url&amp;entry.1867952222=%D0%9F%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%20%D0%B7%D0%B0%D0%BD%D1%8F%D1%82%D1%82%D1%8F%20%D0%B7%20%D0%B4%D1%96%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%BE%D1%8E%20%D1%80%D1%96%D0%B2%D0%BD%D1%8F%20%D0%B7%D0%BD%D0%B0%D0%BD%D1%8C">Записатися на пробне заняття</a>
+        </div>
+
+        <h3 class="more-offers__title">Інші курси</h3>
+        <ul class="more-offers">
+          <li data-course="exam"><a class="more-offers__name" href="/courses/#pidhotovka">Підготовка до ПК чи іспиту</a><span class="more-offers__desc">Індивідуально або в парі, з акцентом на ваших слабких місцях. Зазвичай 5–⁠10 занять.</span><span class="more-offers__price">за запитом</span></li>
+          <li data-course="pronunciation"><a class="more-offers__name" href="/courses/#vymova">Інтенсив «Впевнена вимова»</a><span class="more-offers__desc">3 дні: читаєте терміни без ступору й ставите правильний наголос.</span><span class="more-offers__price">від 499&nbsp;грн</span></li>
+          <li data-course="viva"><a class="more-offers__name" href="/courses/#viva-latina"><span lang="la">VIVA LATINA</span></a><span class="more-offers__desc">Латина як мова, історія й культура Риму. Курс <span lang="la">LATINUM: Past &amp; Praesent</span> стартує 19.04.2027.</span><span class="more-offers__price">за запитом</span></li>
+        </ul>
+        <a class="more-link" href="/courses/">Усі програми й ціни</a>
       </div>
     </section>
 
-    <section class="section section--band" id="vidhuky" aria-labelledby="results-title">
+    <section class="section" id="vidhuky" aria-labelledby="results-title">
       <div class="wrap">
         <div class="section__head">
           <h2 id="results-title">Результати студентів</h2>
@@ -355,17 +312,137 @@
       </div>
     </section>
 
-    <section class="section" id="zapys" aria-labelledby="signup-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="english-title">Навчаю й англійською</h2>
-          <p>Усі мої курси доступні також англійською: для іноземних студентів медичних, стоматологічних і фармацевтичних факультетів будь-якого університету. У НМУ я багато років працювала з іноземними студентами, зокрема в деканаті.</p>
-          <p><a href="/en/" hreflang="en">Сайт англійською</a></p>
+    <section class="section section--band" aria-labelledby="intro-title">
+      <div class="wrap intro">
+        <img class="intro__photo" src="/assets/img/halyna-portrait-400.webp" srcset="/assets/img/halyna-portrait-400.webp 400w, /assets/img/halyna-portrait-800.webp 800w" sizes="(min-width: 72em) 26rem, (min-width: 48em) 34vw, 100vw" width="400" height="500" alt="Галина Шпинта на терасі над містом, у чорній шкіряній куртці та білому шарфі" loading="lazy">
+        <div class="intro__text">
+          <h2 id="intro-title">Галина Шпинта <span class="muted">(Воскобойник)</span></h2>
+          <p>Латина була однією з основних мов моєї спеціальності в університеті, а з 2007 до 2024&nbsp;року я викладала її в НМУ імені О.&nbsp;О.&nbsp;Богомольця: студентам медичного, стоматологічного й фармацевтичного факультетів, іноземним студентам і ліцеїстам.</p>
+          <p>Я авторка дисертації та монографії про латиномовну термінологію, співавторка робочих зошитів з латинської мови й медичної термінології. Список моїх праць — у <a href="https://scholar.google.com/citations?user=CSoCYNIAAAAJ">профілі Google Scholar</a>. Працювала в деканаті з іноземними студентами. У 2024&nbsp;році переїхала з родиною до Чехії й тепер навчаю онлайн.</p>
+          <p>Моє завдання не просто пояснити вам латину. Я систематизую те, що ви вже проходили, розкладаю складні теми по поличках і показую логіку медичних термінів.</p>
+          <ul class="points">
+            <li><strong>Погляд екзаменатора</strong> Знаю типові пастки й помилки, на яких студенти найчастіше втрачають бали на ПК.</li>
+            <li><strong>Концентрат без зайвого</strong> Пояснюю складну граматику простими словами й через чіткі алгоритми-таблички.</li>
+          </ul>
+          <blockquote class="intro__quote"><p>Моя мета — щоб ви перестали боятися латини, побачили її струнку систему й спокійно склали ПК на високий бал.</p></blockquote>
+          <p><a href="/about/">Моя історія</a></p>
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="method-title">Як проходять заняття</h2>
+          <p>Покажу, з чого складається кожен термін, і ви зрозумієте, що саме вчите і навіщо.</p>
+        </div>
+        <ul class="method">
+          <li>
+            <h3>Близько 80&nbsp;% заняття — практика</h3>
+            <p>Теорія, звичайно, є. Але моя мета, щоб ви самі знайшли закономірність, зробили висновок і застосували його в новому завданні.</p>
+          </li>
+          <li>
+            <h3>Вправи під вас</h3>
+            <p>Інтерактивні вправи я розробляю та підбираю під конкретного студента: комусь потрібно більше прикладів, комусь схема, комусь повторити кілька разів у різних завданнях.</p>
+          </li>
+          <li>
+            <h3>Заняття в Zoom</h3>
+            <p>Усі зустрічі в записі й доступні протягом навчального року. Після заняття за потреби надсилаю PDF-матеріали та скріни.</p>
+          </li>
+          <li>
+            <h3>Підтримка в Telegram 24/6</h3>
+            <p>Пишіть з будь-якими питаннями між заняттями.</p>
+          </li>
+          <li>
+            <h3>Шукаємо прогалину разом</h3>
+            <p>Я не просто даю готову відповідь: ми разом знаходимо, де саме виникла прогалина і що заважає її зрозуміти.</p>
+          </li>
+          <li>
+            <h3>Чесно про лексику</h3>
+            <p>Лексику все одно доведеться вчити. Магії не буде. Зате вам буде зрозуміло, що саме ви вчите і навіщо.</p>
+          </li>
+        </ul>
+        <div class="method-demo">
+          <div class="term-card">
+            <p class="term-card__title">Розбір терміна</p>
+            <figure class="term" aria-labelledby="term-caption">
+              <figcaption id="term-caption" class="visually-hidden">Приклад: медичний термін, розібраний на частини</figcaption>
+              <div class="term__body" aria-live="polite">
+                <ol class="term__parts" aria-label="Частини терміна endocarditis">
+                  <li class="term__item"><span class="term__part" lang="la">endo</span><span class="term__gloss">всередині</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">серце</span></li>
+                  <li class="term__item"><span class="term__part" lang="la"><span class="term__stress">í</span>tis</span><span class="term__gloss">запалення</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>запалення внутрішніх шарів серця</p>
+              </div>
+              <div class="term__controls" hidden>
+                <button class="term__next" type="button"><svg class="term__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M16.95 3.5v3.55h-3.55"/></svg>Розібрати інший термін</button>
+                <span class="term__dots" aria-hidden="true"></span>
+              </div>
+
+              <template>
+                <ol class="term__parts" aria-label="Частини терміна endocarditis">
+                  <li class="term__item"><span class="term__part" lang="la">endo</span><span class="term__gloss">всередині</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">серце</span></li>
+                  <li class="term__item"><span class="term__part" lang="la"><span class="term__stress">í</span>tis</span><span class="term__gloss">запалення</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>запалення внутрішніх шарів серця</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Частини терміна tachycardia">
+                  <li class="term__item"><span class="term__part" lang="la">tachy</span><span class="term__gloss">швидкий</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">card</span><span class="term__gloss">серце</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">стан</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>пришвидшене серцебиття</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Частини терміна bradykinesia">
+                  <li class="term__item"><span class="term__part" lang="la">brady</span><span class="term__gloss">повільний</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">kines</span><span class="term__gloss">рух</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">стан</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>сповільненість рухів</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Частини терміна chlorodontia">
+                  <li class="term__item"><span class="term__part" lang="la">chlor</span><span class="term__gloss">зелений</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">odont</span><span class="term__gloss">зуб</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">стан</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>поява зеленого відтінку у кольорі молочних зубів</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Частини терміна xanthodermia">
+                  <li class="term__item"><span class="term__part" lang="la">xanth</span><span class="term__gloss">жовтий</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">derm</span><span class="term__gloss">шкіра</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ia</span><span class="term__gloss">стан</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>жовте забарвлення шкіри</p>
+              </template>
+              <template>
+                <ol class="term__parts" aria-label="Частини терміна hysterectomia">
+                  <li class="term__item"><span class="term__part" lang="la">hyster</span><span class="term__gloss">матка</span></li>
+                  <li class="term__item"><span class="term__part" lang="la">ectomia</span><span class="term__gloss">видалення</span></li>
+                </ol>
+                <p class="term__meaning"><span class="term__eq" aria-hidden="true">=</span>хірургічне видалення матки</p>
+              </template>
+            </figure>
+          </div>
+          <figure class="method-figure">
+            <img src="/assets/img/lesson-notes.webp" width="441" height="324" alt="Дошка із заняття в Zoom: латинські анатомічні словосполучення з позначками викладача червоним і зеленим, таблиця відмінювання прикметників" loading="lazy">
+            <figcaption>Фрагмент заняття: узгоджуємо прикметники з іменниками в анатомічних термінах.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band" id="zapys" aria-labelledby="signup-title">
+      <div class="wrap split split--signup">
         <div>
           <h2 id="signup-title">Як записатися</h2>
           <ol class="steps">
-            <li><span>Напишіть мені в Direct або заповніть анкету. Це займе 2&nbsp;хвилини.</span></li>
+            <li><span>Заповніть анкету (це 2&nbsp;хвилини) або напишіть мені в Direct.</span></li>
             <li><span>Проходимо пробне заняття з діагностикою рівня знань.</span></li>
             <li><span>Підбираємо формат, тривалість і графік, які підійдуть саме вам.</span></li>
           </ol>
@@ -379,6 +456,11 @@
             <div><dt>WhatsApp</dt><dd><a href="https://wa.me/380672204388">+380&nbsp;67&nbsp;220&nbsp;43&nbsp;88</a></dd></div>
             <div><dt>Email</dt><dd><a href="mailto:info@medicallatin.com">info@medicallatin.com</a></dd></div>
           </dl>
+        </div>
+        <div>
+          <h2 id="english-title">Навчаю й англійською</h2>
+          <p>Усі мої курси доступні також англійською: для іноземних студентів медичних, стоматологічних і фармацевтичних факультетів будь-якого університету. У НМУ я багато років працювала з іноземними студентами, зокрема в деканаті.</p>
+          <p><a href="/en/" hreflang="en">Сайт англійською</a></p>
         </div>
       </div>
     </section>
