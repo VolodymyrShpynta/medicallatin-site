@@ -1,7 +1,9 @@
 /* LinguaLatina: medicallatin.com
    The look follows Halyna's express-course landing (Nov 2026): parchment, espresso and
-   bronze, Cormorant Garamond for headings and Latin, Inter for text, white rounded cards.
-   Tokens and rules: docs/design-plan.md, section 16. */
+   bronze, Cormorant Garamond for headings and Latin, Inter for text. Since the sales
+   redesign (Dec 2026) one bronze serves every course, hierarchy comes from size and
+   placement, and only motion that answers a click is kept.
+   Tokens and rules: docs/design-plan.md, sections 16 and 20. */
 
 @font-face {
   font-family: "Cormorant Garamond";
@@ -48,7 +50,6 @@
   --invert-muted: #CFC6BC;
   --shadow-soft: 0 10px 30px -10px rgba(35, 31, 32, 0.06);
   --shadow-card: 0 4px 20px -2px rgba(140, 109, 70, 0.08);
-  --shadow-lift: 0 18px 40px -18px rgba(35, 31, 32, 0.22);
 
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Inter", "Segoe UI", system-ui, sans-serif;
@@ -83,26 +84,18 @@
   --invert-muted: #C5BAAF;
   --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
   --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
-  --shadow-lift: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
 }
 
-/* Each course has its own colour (Halyna's request): a pastel tint for its card, a
-   stronger accent for the cap, a dark "course ink" for its icon and small labels
-   (AA on the tint and on white), and a line icon. */
-[data-course="main"] { --tint: #F7E4CF; --accent: #D49E6A; --course-ink: #7A4A1C; --icon: url("../img/icons/book.svg"); }
-[data-course="express"] { --tint: #F6DFD9; --accent: #C98E82; --course-ink: #843A2E; --icon: url("../img/icons/bolt.svg"); }
-[data-course="pronunciation"] { --tint: #E3EBD8; --accent: #9DAD7C; --course-ink: #46572C; --icon: url("../img/icons/speech.svg"); }
-[data-course="trial"] { --tint: #F5EAC6; --accent: #CFAF57; --course-ink: #6A5212; --icon: url("../img/icons/search.svg"); }
-[data-course="individual"] { --tint: #EEE0EA; --accent: #B08FA4; --course-ink: #6E4062; --icon: url("../img/icons/person.svg"); }
-[data-course="exam"] { --tint: #E1E8EF; --accent: #8EA4B8; --course-ink: #36506A; --icon: url("../img/icons/target.svg"); }
-[data-course="viva"] { --tint: #E7E2F0; --accent: #9D8FBF; --course-ink: #4E3F7A; --icon: url("../img/icons/temple.svg"); }
-:root[data-theme="dark"] [data-course="main"] { --tint: #3A2A1C; --accent: #9C7148; --course-ink: #EDBE8C; }
-:root[data-theme="dark"] [data-course="express"] { --tint: #3D2826; --accent: #94635A; --course-ink: #EDAA9C; }
-:root[data-theme="dark"] [data-course="pronunciation"] { --tint: #28331F; --accent: #6F7D55; --course-ink: #BCD29A; }
-:root[data-theme="dark"] [data-course="trial"] { --tint: #3A321A; --accent: #9A8240; --course-ink: #E8CF7C; }
-:root[data-theme="dark"] [data-course="individual"] { --tint: #36283A; --accent: #7E6476; --course-ink: #DDB5D2; }
-:root[data-theme="dark"] [data-course="exam"] { --tint: #222B34; --accent: #5D7187; --course-ink: #AFC6DC; }
-:root[data-theme="dark"] [data-course="viva"] { --tint: #2A2636; --accent: #6D6394; --course-ink: #C9BEEB; }
+/* Each course keeps its line icon, drawn in bronze, so it can be found again in the
+   offers, the page index and on its card. The pastel colour per course (§17) gave way
+   to one bronze for all in the sales redesign (§20). */
+[data-course="main"] { --icon: url("../img/icons/book.svg"); }
+[data-course="express"] { --icon: url("../img/icons/bolt.svg"); }
+[data-course="pronunciation"] { --icon: url("../img/icons/speech.svg"); }
+[data-course="trial"] { --icon: url("../img/icons/search.svg"); }
+[data-course="individual"] { --icon: url("../img/icons/person.svg"); }
+[data-course="exam"] { --icon: url("../img/icons/target.svg"); }
+[data-course="viva"] { --icon: url("../img/icons/temple.svg"); }
 /* page-index icons for the materials page */
 [data-icon="task"] { --icon: url("../img/icons/task.svg"); }
 [data-icon="download"] { --icon: url("../img/icons/download.svg"); }
@@ -180,13 +173,6 @@ h4 { font-size: 1.375rem; }
   h2 { font-size: 3rem; }
 }
 
-/* the italic bronze phrase inside a heading, as on the landing */
-.accent {
-  color: var(--bronze);
-  font-style: italic;
-  font-weight: 600;
-}
-
 p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
 
 a {
@@ -258,30 +244,16 @@ strong { font-weight: 600; }
   border-block: 1px solid var(--line);
 }
 
+/* Section heads sit on the left edge of the content, like the text they introduce. */
 .section__head {
   max-width: 44rem;
-  margin: 0 auto 2.5rem;
-  text-align: center;
+  margin: 0 0 2.5rem;
 }
 .section__head > * + * { margin-top: 0.75rem; }
 .section__head p { color: var(--muted); }
 @media (min-width: 64em) {
   .section__head { margin-bottom: 3rem; }
 }
-
-/* small uppercase label over a heading */
-.eyebrow {
-  display: block;
-  color: var(--bronze-text);
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-.eyebrow + h1,
-.eyebrow + h2 { margin-top: 0.5rem; }
 
 .lede {
   max-width: 40rem;
@@ -513,7 +485,6 @@ strong { font-weight: 600; }
 .btn--primary {
   background: var(--ink);
   color: var(--bg);
-  box-shadow: var(--shadow-soft);
 }
 .btn--primary:hover {
   background: var(--bronze-deep);
@@ -527,15 +498,6 @@ strong { font-weight: 600; }
 .btn--secondary:hover {
   background: var(--bg-soft);
   color: var(--ink);
-}
-.btn__arrow {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .btn:focus-visible { border-radius: var(--radius); }
 
@@ -659,6 +621,11 @@ strong { font-weight: 600; }
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--line);
+}
+.hero__card-title {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .hero__cred {
   margin-top: 1.5rem;
@@ -825,7 +792,6 @@ strong { font-weight: 600; }
   .term.is-animating .term__icon { animation: turn 0.7s 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
   .term.is-animating.is-switched .term__icon { animation-duration: 0.5s; animation-delay: 0s; }
   .term__next, .term__dots span { transition: background-color 0.15s, width 0.25s; }
-  .pill--live::before { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 }
 
 @keyframes term-split { from { gap: 0; } }
@@ -833,7 +799,6 @@ strong { font-weight: 600; }
 @keyframes draw-y { from { transform: scaleY(0); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes turn { to { transform: rotate(360deg); } }
-@keyframes pulse { 50% { opacity: 0.4; } }
 
 /* Who I am: one white card, as the landing's teacher section */
 
@@ -844,7 +809,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
 }
 .intro__photo {
   width: 100%;
@@ -912,7 +876,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
 }
 .method h3 {
   margin-bottom: 0.5rem;
@@ -936,7 +899,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
 }
 .method-figure img { border-radius: 0.75rem; }
 .method-figure figcaption {
@@ -964,16 +926,14 @@ strong { font-weight: 600; }
   .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
 .offers li {
-  --bronze-text: var(--course-ink);
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.75rem 1.5rem 1.5rem;
-  background: var(--tint, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--accent, var(--line)) 40%, var(--line));
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: inset 0 5px 0 var(--accent, var(--bronze)), var(--shadow-soft);
 }
 .offers__name {
   display: block;
@@ -992,7 +952,7 @@ strong { font-weight: 600; }
   z-index: 1;
   border-radius: var(--radius-lg);
 }
-.offers__name:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); }
+.offers__name:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--bronze); }
 .offers__name:focus-visible { outline: none; }
 .offers__name:focus-visible::after { outline: 3px solid var(--bronze); outline-offset: 3px; }
 .offers__desc {
@@ -1003,8 +963,8 @@ strong { font-weight: 600; }
 .offers__price {
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid color-mix(in srgb, var(--accent, var(--line)) 45%, transparent);
-  color: var(--course-ink, var(--ink));
+  border-top: 1px solid var(--line);
+  color: var(--ink);
   font-family: var(--serif);
   font-size: 1.75rem;
   font-weight: 700;
@@ -1026,7 +986,7 @@ strong { font-weight: 600; }
   right: 1.25rem;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface);
 }
@@ -1036,7 +996,7 @@ strong { font-weight: 600; }
   right: calc(1.25rem + 0.6875rem);
   width: 1.375rem;
   height: 1.375rem;
-  background: var(--course-ink);
+  background: var(--bronze-text);
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
 }
@@ -1105,7 +1065,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
 }
 @media (min-width: 40em) {
   .case { padding: 2rem; }
@@ -1132,10 +1091,8 @@ strong { font-weight: 600; }
 }
 .case__facts dt {
   color: var(--bronze-text);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 @media (min-width: 30em) {
   .case__facts div {
@@ -1161,7 +1118,6 @@ strong { font-weight: 600; }
   padding: 1.75rem;
   background: var(--invert-bg);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
   color: var(--invert-ink);
 }
 .case-advice > * + * { margin-top: 0.75rem; }
@@ -1200,7 +1156,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
 }
 .quote blockquote { flex: 1; }
 .quote blockquote p { font-size: 0.9375rem; line-height: 1.6; }
@@ -1226,7 +1181,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
 }
 .split > * > * + * { margin-top: 1rem; }
 .split p { color: var(--muted); }
@@ -1344,7 +1298,10 @@ strong { font-weight: 600; }
 
 .page-head { padding-block: 3rem 1.5rem; }
 .page-head > * + * { margin-top: 1rem; }
-.page-head > .eyebrow + h1 { margin-top: 0.5rem; }
+.page-head h1 .muted {
+  font-size: 0.6em;
+  font-weight: 500;
+}
 @media (min-width: 64em) {
   .page-head { padding-top: 5rem; }
 }
@@ -1355,8 +1312,7 @@ strong { font-weight: 600; }
   isolation: isolate;
 }
 /* On narrow screens the bookcase sits beside the title only, so the lede keeps the full width */
-.page-head--library > h1,
-.page-head--library > .eyebrow { padding-right: 5rem; }
+.page-head--library > h1 { padding-right: 5rem; }
 .page-head--library::before {
   top: 1.5rem;
   right: 0;
@@ -1369,8 +1325,7 @@ strong { font-weight: 600; }
 @media (min-width: 64em) {
   /* min-height keeps the bookcase inside a short head (about pages), clear of the content below */
   .page-head--library { padding-right: 12rem; min-height: 17rem; }
-  .page-head--library > h1,
-  .page-head--library > .eyebrow { padding-right: 0; }
+  .page-head--library > h1 { padding-right: 0; }
   .page-head--library::before { top: 3rem; width: 9rem; }
 }
 
@@ -1383,7 +1338,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
 }
 .toc ul {
   margin: 0;
@@ -1413,14 +1367,19 @@ strong { font-weight: 600; }
   flex: none;
   width: 1.125rem;
   height: 1.125rem;
-  background: var(--course-ink, var(--bronze));
+  background: var(--bronze-text);
   -webkit-mask: var(--icon, url("../img/icons/calculator.svg")) center / contain no-repeat;
   mask: var(--icon, url("../img/icons/calculator.svg")) center / contain no-repeat;
 }
 /* the course being read (assets/js/courses.js) */
-.toc li:has(a[aria-current]) { background: var(--tint, var(--bg-soft)); }
+.toc li:has(a[aria-current]) { background: var(--bg-soft); }
 .toc a[aria-current] { font-weight: 600; }
-.toc__title { margin-bottom: 0.5rem; }
+.toc__title {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
 @media (min-width: 64em) {
   .with-toc {
     grid-template-columns: 15rem minmax(0, 1fr);
@@ -1434,20 +1393,26 @@ strong { font-weight: 600; }
   }
 }
 
-/* Each course is a card in its own tint, capped with its colour and marked with its
-   icon. Boxes inside the card are white, so they stand out from the tint. */
+/* Each course is a white card marked with its icon. Boxes inside it sit on the
+   parchment, so they stand out from the card. */
 .course {
-  --bronze-text: var(--course-ink, #7F623C);
   position: relative;
   padding: 2rem 1.25rem 1.75rem;
-  background: var(--tint, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--accent, var(--line)) 40%, var(--line));
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: inset 0 6px 0 var(--accent, var(--bronze)), var(--shadow-card);
 }
-.course[data-course] { --bg: var(--surface); }
-:root[data-theme="dark"] .course { --bronze-text: var(--course-ink, #D2B083); }
 .course + .course { margin-top: 2rem; }
+/* a line that places the course, under its name (VIVA LATINA) */
+.course > .course__sub {
+  margin-top: 0.375rem;
+  color: var(--bronze-text);
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.25;
+}
 .course > * + * { margin-top: 1.25rem; }
 .course > h3 { margin-top: 2.5rem; }
 .course > h4 { margin-top: 2rem; }
@@ -1522,7 +1487,7 @@ strong { font-weight: 600; }
   background: currentColor;
 }
 
-/* A time-limited offer (a discount), in the course's colours. It carries
+/* A time-limited offer (a discount) in rust, the colour kept for deadlines. It carries
    data-until="YYYY-MM-DD"; ui.js hides it after that day. */
 .promo {
   display: flex;
@@ -1532,10 +1497,10 @@ strong { font-weight: 600; }
   width: fit-content;
   max-width: 100%;
   padding: 0.5rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--accent, var(--bronze));
+  background: var(--warn-soft);
+  border: 1px solid color-mix(in srgb, var(--warn) 45%, transparent);
   border-radius: var(--radius);
-  color: var(--course-ink, var(--bronze-text));
+  color: var(--warn);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.35;
@@ -1642,7 +1607,6 @@ strong { font-weight: 600; }
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
   cursor: zoom-in;
 }
 .shots img {
@@ -1671,7 +1635,6 @@ strong { font-weight: 600; }
 .plan:first-child {
   border: 2px solid var(--bronze);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
 }
 .plan > * + * { margin-top: 0.5rem; }
 .plan h4 { font-size: 1.875rem; }
@@ -2090,7 +2053,6 @@ strong { font-weight: 600; }
 .books img {
   border-radius: var(--radius-lg);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-card);
 }
 .story__photo figcaption,
 .docs figcaption,
@@ -2115,7 +2077,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
 }
 .timeline div {
   display: grid;
@@ -2180,7 +2141,6 @@ strong { font-weight: 600; }
   padding: 2rem 1.5rem;
   background: var(--invert-bg);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
   color: var(--invert-ink);
   text-align: center;
 }
@@ -2204,7 +2164,6 @@ strong { font-weight: 600; }
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
 }
 .material + .material { margin-top: 2rem; }
 .material > * + *,
@@ -2607,17 +2566,15 @@ strong { font-weight: 600; }
 .tab:hover { background: var(--surface); }
 .tab[aria-selected="true"] {
   background: var(--surface);
-  border-color: var(--course-ink, var(--bronze));
-  box-shadow: inset 0 0 0 1px var(--course-ink, var(--bronze)), var(--shadow-soft);
+  border-color: var(--bronze);
+  box-shadow: inset 0 0 0 1px var(--bronze);
 }
 .tab:focus-visible { border-radius: var(--radius-lg); }
 .tab__label {
   display: block;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 .tab[aria-selected="true"] .tab__label { color: var(--bronze-text); }
 .tab__title {
@@ -2629,17 +2586,16 @@ strong { font-weight: 600; }
   line-height: 1.2;
 }
 .days.is-tabbed .days__block[hidden] { display: none; }
-.days.is-tabbed .days__block { box-shadow: var(--shadow-card); }
 
 /* Main course: show one level (assets/js/courses.js). The pressed button, its lessons,
-   its price row and the summary share one soft fill: the course accent mixed into the
-   tint, light enough that muted text keeps AA. */
+   its price row and the summary share one soft bronze fill, light enough that muted
+   text keeps AA. */
 .course {
-  --pick: color-mix(in srgb, var(--accent, var(--bronze)) 45%, var(--tint, var(--surface)));
-  --pick-line: color-mix(in srgb, var(--accent, var(--bronze)) 70%, var(--pick));
+  --pick: color-mix(in srgb, var(--bronze) 16%, var(--surface));
+  --pick-line: color-mix(in srgb, var(--bronze) 55%, var(--surface));
 }
 :root[data-theme="dark"] .course {
-  --pick: color-mix(in srgb, var(--accent, var(--bronze)) 30%, var(--tint, var(--surface)));
+  --pick: color-mix(in srgb, var(--bronze) 20%, var(--surface));
 }
 .levels {
   display: flex;
@@ -2662,9 +2618,9 @@ strong { font-weight: 600; }
   font: inherit;
   cursor: pointer;
 }
-.levels button:hover { border-color: var(--course-ink, var(--bronze)); }
+.levels button:hover { border-color: var(--bronze); }
 .levels button[aria-pressed="true"] {
-  border-color: var(--course-ink, var(--bronze));
+  border-color: var(--bronze);
   background: var(--pick);
 }
 .levels button:focus-visible { border-radius: 999px; }
@@ -2695,7 +2651,7 @@ strong { font-weight: 600; }
 .ladder[data-level] .ladder__bar { opacity: 0.3; }
 .ladder[data-level="1"] .ladder__bar:nth-of-type(1):not(.ladder__bar--off),
 .ladder[data-level="2"] .ladder__bar:nth-of-type(2):not(.ladder__bar--off),
-.ladder[data-level="3"] .ladder__bar:nth-of-type(3):not(.ladder__bar--off) { opacity: 1; background: var(--course-ink, var(--bronze)); }
+.ladder[data-level="3"] .ladder__bar:nth-of-type(3):not(.ladder__bar--off) { opacity: 1; background: var(--bronze-text); }
 .ladder[data-level="1"] .ladder__head span:nth-child(2),
 .ladder[data-level="2"] .ladder__head span:nth-child(3),
 .ladder[data-level="3"] .ladder__head span:nth-child(4) { color: var(--ink); font-weight: 700; }
@@ -2883,7 +2839,8 @@ strong { font-weight: 600; }
 .viewer__stage.is-zoomed .viewer__img { cursor: inherit; }
 .viewer__img.is-loading { visibility: hidden; }
 
-/* Motion */
+/* Motion: only what answers the visitor (opening the menu, switching a tab, the viewer,
+   choosing a level). Nothing moves on its own as the page scrolls (§20). */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
@@ -2897,69 +2854,6 @@ strong { font-weight: 600; }
   .ladder__block,
   .price-table tbody tr,
   .ladder__bar { transition: background-color 0.25s, box-shadow 0.25s, opacity 0.25s; }
-
-  /* cards lift on hover; button arrows nudge */
-  @media (hover: hover) {
-    .offers li,
-    .case,
-    .quote,
-    .method li,
-    .plan,
-    .shots a,
-    .pubs li { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .offers li:hover {
-      transform: translateY(-4px);
-      box-shadow: inset 0 5px 0 var(--accent, var(--bronze)), var(--shadow-lift);
-    }
-    .case:hover,
-    .quote:hover,
-    .method li:hover,
-    .plan:hover,
-    .shots a:hover,
-    .pubs li:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lift);
-    }
-    .btn__arrow { transition: transform 0.2s; }
-    .btn:hover .btn__arrow { transform: translateX(3px); }
-  }
-
-  /* Scroll-driven, so no script is needed; browsers without support just show
-     everything at once. */
-  @supports (animation-timeline: view()) {
-    /* cards and headings rise into place as they scroll into view */
-    :is(.section__head, .offers li, .case, .case-advice, .quotes-title, .method li,
-        .method-figure, .intro, .split > div, .timeline, .docs figure, .pubs li,
-        .books, .cta-card, .course, .story__photo) {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 9rem;
-    }
-
-    /* parallax: the sprig, the bookcase and the skyline drift as the page scrolls */
-    .hero { view-timeline: --hero block; }
-    .hero::before {
-      animation: sprig-drift linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 100%;
-    }
-    .page-head--library { view-timeline: --head block; }
-    .page-head--library::before {
-      animation: lift-off linear both;
-      animation-timeline: --head;
-      animation-range: exit 0% exit 100%;
-    }
-    .site-footer { view-timeline: --footer block; }
-    .site-footer::before {
-      animation: skyline-in linear both;
-      animation-timeline: --footer;
-      animation-range: entry 0% entry 100%;
-    }
-  }
 }
 
 @keyframes drop { from { opacity: 0; translate: 0 -0.5rem; } }
-@keyframes rise { from { opacity: 0; translate: 0 1.75rem; } }
-@keyframes sprig-drift { to { translate: 0 6rem; rotate: 14deg; } }
-@keyframes lift-off { to { translate: 0 -2.5rem; } }
-@keyframes skyline-in { from { transform: translateX(-2.5rem); opacity: 0.3; } }
