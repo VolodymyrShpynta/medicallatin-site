@@ -1575,15 +1575,14 @@ strong { font-weight: 600; }
 }
 /* the narrow sidebar on wide screens: each price under its course's name */
 @media (min-width: 64em) {
-  .toc li {
+  .toc li:has(.toc__price) {
     display: grid;
     grid-template-columns: 1.125rem minmax(0, 1fr);
     column-gap: 0.625rem;
     padding-block: 0.125rem;
   }
-  .toc li::before { grid-row: 1 / span 2; align-self: start; margin-top: 0.5rem; }
-  .toc a { padding-block: 0.2rem 0; }
-  .toc li:not(:has(.toc__price)) a { padding-block: 0.3rem; }
+  .toc li:has(.toc__price)::before { grid-row: 1 / span 2; align-self: start; margin-top: 0.5rem; }
+  .toc li:has(.toc__price) a { padding-block: 0.2rem 0; }
   .toc__price {
     grid-column: 2;
     margin: 0 0 0.3rem;
